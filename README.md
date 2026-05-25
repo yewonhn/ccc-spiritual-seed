@@ -1,0 +1,1 @@
+# ccc-spiritual-seed
