@@ -3,325 +3,550 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>영적 성장 메이트 🌱 (CCC Friends)</title>
+<title>영적 성장 메이트 🌱</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --sky: #bae6fd; --sky-light: #f0f9ff; --sky-dark: #0284c7;
-    --pink: #fbcfe8; --pink-light: #fdf2f8; --pink-dark: #db2777;
-    --green: #bbf7d0; --green-light: #f0fdf4; --green-dark: #16a34a;
-    --shadow: rgba(0,0,0,0.06);
+    --sky: #7dd3fc; --sky-light: #e0f2fe; --sky-dark: #0284c7;
+    --pink: #f9a8d4; --pink-light: #fce7f3; --pink-dark: #db2777;
+    --green: #86efac; --green-light: #dcfce7; --green-dark: #16a34a;
+    --shadow: rgba(0,0,0,0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Noto Sans KR', sans-serif;
-    background: linear-gradient(135deg, #e0f2fe 0%, #fdf2f8 50%, #f0fdf4 100%);
+    background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 50%, #dcfce7 100%);
     min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 16px;
   }
-  .app { width: 100%; max-width: 460px; min-height: 100vh; position: relative; }
+  .app { width: 100%; max-width: 420px; min-height: 100vh; }
   .screen { display: none; }
   .screen.active { display: block; }
 
-  /* SELECT SCREEN */
+  /* SELECT */
   .select-screen { padding: 24px 0; }
-  .select-title { text-align: center; margin-bottom: 24px; }
-  .select-title h1 { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 900; color: #1e293b; line-height: 1.4; }
+  .select-title { text-align: center; margin-bottom: 28px; }
+  .select-title h1 { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 900; color: #1e293b; line-height: 1.4; }
   .select-title p { font-size: 13px; color: #64748b; margin-top: 6px; }
-  .char-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .emoji-title { font-size: 36px; margin-bottom: 8px; }
+  .char-cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
   .char-card {
-    background: white; border-radius: 24px; padding: 16px; display: flex; align-items: center;
-    gap: 16px; cursor: pointer; border: 3px solid transparent; box-shadow: 0 4px 15px var(--shadow);
-    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); position: relative;
+    background: white; border-radius: 24px; padding: 20px; display: flex; align-items: center;
+    gap: 16px; cursor: pointer; border: 3px solid transparent; box-shadow: 0 4px 20px var(--shadow);
+    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); position: relative; overflow: hidden;
   }
+  .char-card::before { content:''; position:absolute; top:0;left:0;right:0;bottom:0; opacity:0; transition:opacity 0.2s; border-radius:21px; }
+  .char-card.ko::before { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+  .char-card.muni::before { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+  .char-card.tas::before { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+  .char-card.selected::before { opacity: 1; }
+  .char-card.ko.selected { border-color: var(--sky-dark); }
+  .char-card.muni.selected { border-color: var(--pink-dark); }
+  .char-card.tas.selected { border-color: var(--green-dark); }
+  .char-card:active { transform: scale(0.97); }
   .char-card.selected { transform: scale(1.02); }
-  .char-card.ko.selected { border-color: #fb923c; background: #fff7ed; }
-  .char-card.muni.selected { border-color: #facc15; background: #fefce8; }
-  .char-card.tas.selected { border-color: #a8a29e; background: #f5f5f4; }
-  .char-avatar { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #f1f5f9; }
-  .char-info { flex: 1; }
-  .char-name { font-size: 18px; font-weight: 900; color: #1e293b; }
-  .char-desc { font-size: 12px; color: #64748b; margin-top: 3px; line-height: 1.4; }
-  .char-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #f1f5f9; }
-  .check-mark { position: absolute; top: 12px; right: 12px; font-weight: bold; display: none; color: #10b981; }
-  .char-card.selected .check-mark { display: block; }
+  .char-avatar { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1; }
+  .char-card.ko .char-avatar { background: linear-gradient(135deg, #bae6fd, #7dd3fc); }
+  .char-card.muni .char-avatar { background: linear-gradient(135deg, #fbcfe8, #f9a8d4); }
+  .char-card.tas .char-avatar { background: linear-gradient(135deg, #bbf7d0, #86efac); }
+  .char-info { flex: 1; position: relative; z-index: 1; }
+  .char-name { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; color: #1e293b; }
+  .char-desc { font-size: 12px; color: #64748b; margin-top: 3px; line-height: 1.5; }
+  .char-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; position: relative; z-index: 1; }
+  .char-card.ko .char-badge { background: var(--sky-light); color: var(--sky-dark); }
+  .char-card.muni .char-badge { background: var(--pink-light); color: var(--pink-dark); }
+  .char-card.tas .char-badge { background: var(--green-light); color: var(--green-dark); }
+  .check-mark { position:absolute; top:12px; right:12px; width:24px; height:24px; border-radius:50%; align-items:center; justify-content:center; font-size:13px; z-index:2; display:none; }
+  .char-card.selected .check-mark { display: flex; }
+  .char-card.ko .check-mark { background: var(--sky-dark); color: white; }
+  .char-card.muni .check-mark { background: var(--pink-dark); color: white; }
+  .char-card.tas .check-mark { background: var(--green-dark); color: white; }
+  .name-section { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 4px 20px var(--shadow); margin-bottom: 16px; }
+  .name-section label { font-size: 13px; font-weight: 700; color: #475569; display: block; margin-bottom: 10px; }
+  .name-input { width: 100%; padding: 14px 18px; border: 2px solid #e2e8f0; border-radius: 16px; font-size: 16px; font-family: 'Noto Sans KR', sans-serif; outline: none; transition: border-color 0.2s; color: #1e293b; }
+  .name-input:focus { border-color: #93c5fd; }
+  .start-btn { width: 100%; padding: 18px; border: none; border-radius: 20px; background: linear-gradient(135deg, #7dd3fc, #a78bfa); color: white; font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 20px rgba(125,211,252,0.4); transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+  .start-btn:active { transform: scale(0.96); }
 
-  .name-section { background: white; border-radius: 20px; padding: 16px; box-shadow: 0 4px 15px var(--shadow); margin-bottom: 20px; }
-  .name-section label { font-size: 13px; font-weight: 700; color: #475569; display: block; margin-bottom: 8px; }
-  .name-input { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 14px; font-size: 15px; outline: none; }
-
-  .start-btn { width: 100%; padding: 16px; border: none; border-radius: 20px; background: linear-gradient(135deg, #38bdf8, #a78bfa); color: white; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 15px rgba(56,189,248,0.3); }
-
-  /* MAIN SCREEN LAYOUT */
+  /* MAIN */
   .main-screen { padding: 16px 0; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .top-title { font-size: 16px; font-weight: 900; color: #1e293b; }
-  .top-btns { display: flex; gap: 6px; }
-  .top-btn { font-size: 11px; color: #64748b; background: white; border: none; padding: 6px 12px; border-radius: 99px; cursor: pointer; box-shadow: 0 2px 6px var(--shadow); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; }
+  .top-title { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; color: #1e293b; }
+  .reset-btn { font-size: 11px; color: #94a3b8; background: white; border: none; padding: 6px 12px; border-radius: 99px; cursor: pointer; box-shadow: 0 2px 8px var(--shadow); font-family: 'Noto Sans KR', sans-serif; }
 
-  /* 세로 경험치 바 + 캐릭터 방 메인 레이아웃 */
-  .game-container { display: flex; gap: 12px; margin-bottom: 16px; align-items: stretch; }
+  .stage-card { background: white; border-radius: 28px; padding: 24px; box-shadow: 0 8px 30px var(--shadow); margin-bottom: 16px; position: relative; overflow: hidden; transition: background 0.3s ease; }
+  .stage-card::before { content:''; position:absolute; top:-40px; right:-40px; width:120px; height:120px; border-radius:50%; opacity:0.15; pointer-events: none; }
+  .stage-card.ko::before { background: var(--sky); }
+  .stage-card.muni::before { background: var(--pink); }
+  .stage-card.tas::before { background: var(--green); }
+  .char-stage-display { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #charCanvas { display: block; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .char-label { text-align: center; }
+  .char-given-name { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; color: #1e293b; }
+  .stage-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 99px; margin-top: 4px; }
+  .ko .stage-badge { background: var(--sky-light); color: var(--sky-dark); }
+  .muni .stage-badge { background: var(--pink-light); color: var(--pink-dark); }
+  .tas .stage-badge { background: var(--green-light); color: var(--green-dark); }
+  .sticker-layer { position: absolute; top:0;left:0;right:0;bottom:0; pointer-events: none; }
   
-  /* 4번 요구사항: 사이드에 엄청 길게 배치된 세로형 경험치 바 */
-  .vertical-exp-wrapper {
-    width: 32px; background: white; border-radius: 99px; box-shadow: 0 4px 15px var(--shadow);
-    display: flex; flex-direction: column; align-items: center; padding: 12px 0; position: relative;
+  .sticker { 
+    position: absolute; 
+    cursor: grab; 
+    pointer-events: auto; 
+    user-select: none; 
+    transition: transform 0.2s; 
   }
-  .v-exp-label { font-size: 10px; font-weight: 900; color: #7c3aed; margin-bottom: 6px; writing-mode: vertical-lr; text-orientation: mixed; }
-  .v-exp-bar-bg { flex: 1; width: 12px; background: #f1f5f9; border-radius: 99px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-  .v-exp-bar-fill { width: 100%; height: 0%; border-radius: 99px; background: linear-gradient(0deg, #a78bfa, #38bdf8); transition: height 0.6s cubic-bezier(0.34,1.56,0.64,1); }
-  .v-exp-pct { font-size: 9px; font-weight: 800; color: #64748b; margin-top: 6px; transform: scale(0.9); }
+  .sticker:hover { transform: scale(1.15) rotate(4deg); }
+  .sticker:active { cursor: grabbing; transform: scale(1.2); }
 
-  /* 방 내부 공간 (가구/포스터가 배치될 곳) */
-  .room-card { flex: 1; background: #ffffff; border-radius: 28px; padding: 16px; box-shadow: 0 6px 20px var(--shadow); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 260px; }
-  .room-bg-layer { position: absolute; inset: 0; background: #f8fafc; z-index: 1; transition: background 0.3s; }
-  .decor-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  
-  /* 방 인테리어 요소들 디자인 정의 */
-  .placed-decor { position: absolute; pointer-events: auto; cursor: pointer; user-select: none; font-size: 24px; transition: transform 0.2s; }
-  .placed-decor:hover { transform: scale(1.15); }
+  .activity-section { margin-bottom: 16px; }
+  .section-title { font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 10px; padding: 0 4px; }
+  .activity-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .act-btn { background: white; border: none; border-radius: 20px; padding: 14px 6px; cursor: pointer; box-shadow: 0 4px 14px var(--shadow); transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .act-btn:active { transform: scale(0.93); }
+  .act-btn.pop { animation: popAnim 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popAnim { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
+  .act-icon { font-size: 24px; }
+  .act-label { font-size: 10px; font-weight: 700; color: #475569; line-height: 1.3; text-align: center; }
+  .act-exp { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px; color: white; }
+  .act-btn:nth-child(1) .act-exp { background: #f97316; }
+  .act-btn:nth-child(2) .act-exp { background: #8b5cf6; }
+  .act-btn:nth-child(3) .act-exp { background: #ec4899; }
+  .act-btn:nth-child(4) .act-exp { background: #10b981; }
 
-  #charCanvas { display: block; position: relative; z-index: 3; animation: float 3s ease-in-out infinite; margin-top: 20px; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .char-label-zone { position: relative; z-index: 4; text-align: center; margin-top: 8px; background: rgba(255,255,255,0.85); padding: 4px 12px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-  .char-given-name { font-size: 16px; font-weight: 900; color: #1e293b; }
-  .stage-badge { font-size: 11px; font-weight: 700; color: #475569; }
+  .social-section { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .social-btn { background: white; border: none; border-radius: 20px; padding: 16px; cursor: pointer; box-shadow: 0 4px 14px var(--shadow); transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .social-btn:active { transform: scale(0.95); }
+  .social-icon { font-size: 26px; }
+  .social-label { font-size: 12px; font-weight: 700; color: #475569; text-align: center; }
+  .social-sub { font-size: 10px; color: #94a3b8; text-align: center; }
 
-  /* 하단 UI 및 활동구역 */
-  .info-summary { background: white; border-radius: 16px; padding: 10px 16px; box-shadow: 0 2px 10px var(--shadow); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-  .info-summary span { font-weight: 800; color: #475569; }
-  .info-summary b { color: #7c3aed; }
+  /* PRAYER MODAL */
+  .prayer-modal { position: fixed; top:0;left:0;right:0;bottom:0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 10000; backdrop-filter: blur(4px); }
+  .prayer-modal.show { display: flex; }
+  .prayer-box { background: white; border-radius: 32px; padding: 28px; max-width: 340px; width: 90%; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .prayer-title { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; color: #1e293b; margin-bottom: 6px; }
+  .prayer-sub { font-size: 12px; color: #94a3b8; margin-bottom: 16px; }
+  .member-list { display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto; }
+  .member-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 2px solid #e2e8f0; cursor: pointer; transition: all 0.2s; }
+  .member-item:hover { border-color: #93c5fd; background: #f0f9ff; }
+  .member-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .member-info { flex: 1; }
+  .member-name { font-size: 14px; font-weight: 700; color: #1e293b; }
+  .member-exp { font-size: 11px; color: #64748b; }
+  .member-exp-bar { height: 4px; background: #f1f5f9; border-radius: 99px; margin-top: 4px; overflow: hidden; }
+  .member-exp-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#7dd3fc,#a78bfa); }
+  .prayer-cancel { width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 16px; background: #f1f5f9; color: #64748b; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
 
-  .activity-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-  .act-btn { background: white; border: none; border-radius: 16px; padding: 12px 4px; cursor: pointer; box-shadow: 0 4px 10px var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.2s; }
-  .act-btn:active { transform: scale(0.95); }
-  .act-icon { font-size: 20px; }
-  .act-label { font-size: 10px; font-weight: 700; color: #475569; text-align: center; line-height: 1.2; }
-  .act-exp { font-size: 10px; font-weight: 900; color: white; background: #94a3b8; padding: 1px 5px; border-radius: 99px; }
-
-  .social-section { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .social-btn { background: white; border: none; border-radius: 16px; padding: 12px; cursor: pointer; box-shadow: 0 4px 10px var(--shadow); display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .social-btn span { font-size: 13px; font-weight: 700; color: #475569; }
-
-  /* 3번 요구사항: 확장된 가구/배경지/포스터 상점 */
-  .sticker-shop { background: white; border-radius: 20px; padding: 14px; box-shadow: 0 4px 15px var(--shadow); display: none; }
+  /* STICKER & SHOP */
+  .sticker-shop { background: white; border-radius: 20px; padding: 16px; box-shadow: 0 4px 14px var(--shadow); margin-bottom: 16px; display: none; }
   .sticker-shop.open { display: block; }
-  .shop-tabs { display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
-  .shop-tab { font-size: 12px; padding: 4px 10px; border: none; background: #f1f5f9; border-radius: 8px; cursor: pointer; font-weight: 700; color: #64748b; }
-  .shop-tab.active { background: #7c3aed; color: white; }
-  .shop-pane { display: none; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .shop-pane.active { display: grid; }
-  .shop-item { aspect-ratio: 1; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; transition: transform 0.2s; position: relative; }
-  .shop-item:hover { transform: scale(1.1); border-color: #a78bfa; }
-  .shop-item.locked { filter: grayscale(1); opacity: 0.3; cursor: not-allowed; }
-  .shop-item.locked::after { content: '🔒'; position: absolute; font-size: 9px; bottom: 2px; right: 2px; }
+  .sticker-shop h3 { font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 12px; }
+  .sticker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .sticker-item { width:100%; aspect-ratio:1; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; cursor:pointer; background:#f8fafc; border:2px solid #e2e8f0; transition:all 0.2s; position:relative; }
+  .sticker-item:hover { transform:scale(1.1); border-color:#93c5fd; }
+  .sticker-item.locked { filter:grayscale(1); opacity:0.4; cursor:not-allowed; }
+  .sticker-item.locked::after { content:'🔒'; position:absolute; font-size:12px; bottom:-4px; right:-4px; }
 
-  /* MODALS & TOAST */
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); padding: 16px; }
-  .modal.show { display: flex; }
-  .modal-box { background: white; border-radius: 24px; padding: 20px; width: 100%; max-width: 360px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); animation: popIn 0.3s ease; max-height: 85vh; overflow-y: auto; }
-  @keyframes popIn { from{transform:scale(0.85); opacity:0} to{transform:scale(1); opacity:1} }
-  .modal-title { font-size: 16px; font-weight: 900; color: #1e293b; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-  .modal-close { width: 100%; margin-top: 12px; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; color: #475569; cursor: pointer; }
+  /* EVO MODAL */
+  .evo-modal { position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:10000; backdrop-filter:blur(4px); }
+  .evo-modal.show { display:flex; }
+  .evo-box { background:white; border-radius:32px; padding:36px 28px; text-align:center; max-width:300px; width:90%; animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+  .evo-emoji { font-size:60px; margin-bottom:12px; }
+  .evo-title { font-family:'Nunito',sans-serif; font-size:22px; font-weight:900; color:#1e293b; margin-bottom:8px; }
+  .evo-desc { font-size:14px; color:#64748b; line-height:1.6; }
+  .evo-close { margin-top:20px; padding:14px 36px; background:linear-gradient(135deg,#7dd3fc,#a78bfa); color:white; border:none; border-radius:99px; font-family:'Nunito',sans-serif; font-size:16px; font-weight:900; cursor:pointer; }
 
-  /* 2번 요구사항: 한눈에 관리자가 조회할 수 있는 순원 리스트 스타일 */
-  .admin-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-  .admin-table th { background: #f1f5f9; padding: 8px; text-align: left; font-weight: 700; color: #475569; }
-  .admin-table td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
-  .admin-progress-container { width: 100%; background: #e2e8f0; height: 6px; border-radius: 99px; margin-top: 4px; overflow: hidden; }
-  .admin-progress-fill { height: 100%; background: #7c3aed; }
+  .exp-float { position:fixed; font-family:'Nunito',sans-serif; font-size:20px; font-weight:900; color:#7c3aed; pointer-events:none; z-index:9999; animation:floatUp 1.5s ease-out forwards; }
+  @keyframes floatUp { 0%{opacity:1;transform:translateY(0) scale(1)} 50%{opacity:1;transform:translateY(-40px) scale(1.2)} 100%{opacity:0;transform:translateY(-80px) scale(0.8)} }
+  .heart-particle { position:fixed; font-size:20px; pointer-events:none; z-index:9999; animation:heartFloat 1.8s ease-out forwards; }
+  @keyframes heartFloat { 0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)} 100%{opacity:0;transform:translateY(-120px) rotate(20deg) scale(0.5)} }
+  .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:#1e293b; color:white; padding:12px 24px; border-radius:99px; font-size:14px; font-weight:600; white-space:nowrap; z-index:9999; opacity:0; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); max-width:90vw; text-align:center; white-space:normal; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  #confettiCanvas { position:fixed; top:0;left:0; width:100%;height:100%; pointer-events:none; z-index:9998; }
 
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 10px 20px; border-radius: 99px; font-size: 13px; font-weight: 600; z-index: 2000; opacity: 0; transition: opacity 0.3s; pointer-events: none; text-align: center; }
-  .toast.show { opacity: 1; }
-  .exp-float { position: fixed; font-size: 16px; font-weight: 900; color: #7c3aed; pointer-events: none; z-index: 1500; animation: floatUp 1.2s ease-out forwards; }
-  @keyframes floatUp { 0%{opacity:1; transform:translateY(0)} 100%{opacity:0; transform:translateY(-50px)} }
-  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; width: 100%; height: 100%; }
+  /* VERTICAL EXP BAR SHIMMER */
+  @keyframes shimmerVert {
+    0% { transform: translateY(100%); }
+    100% { transform: translateY(-100%); }
+  }
 </style>
 </head>
 <body>
 <canvas id="confettiCanvas"></canvas>
 <div class="toast" id="toast"></div>
 
-<div class="modal" id="evoModal">
-  <div class="modal-box" style="text-align: center;">
-    <div style="font-size: 50px;" id="evoEmoji">🌱</div>
-    <div style="font-size: 20px; font-weight:900; color:#1e293b; margin: 8px 0;" id="evoTitle">진화했습니다!</div>
-    <p style="font-size: 13px; color:#64748b; line-height:1.5;" id="evoDesc"></p>
-    <button class="modal-close" style="background: #7c3aed; color: white;" onclick="closeModal('evoModal')">확인 🙏</button>
+<div class="evo-modal" id="evoModal">
+  <div class="evo-box">
+    <div class="evo-emoji" id="evoEmoji">🌱</div>
+    <div class="evo-title" id="evoTitle">진화했어요!</div>
+    <div class="evo-desc" id="evoDesc"></div>
+    <button class="evo-close" onclick="closeEvoModal()">감사합니다 🙏</button>
   </div>
 </div>
 
-<div class="modal" id="adminModal">
-  <div class="modal-box">
-    <div class="modal-title">🔐 순 관리자 모드</div>
-    <div id="adminAuthZone">
-      <p style="font-size:12px; color:#64748b; margin-bottom:10px;">관리자 비밀번호('soon')를 입력해 주세요.</p>
-      <input type="password" id="adminPasswordInput" class="name-input" placeholder="비밀번호 입력" style="margin-bottom:12px;">
-      <button class="modal-close" style="background:#7c3aed; color:white; margin:0;" onclick="tryAdminLogin()">로그인</button>
-    </div>
-    <div id="adminDashboardZone" style="display: none;">
-      <p style="font-size:12px; color:#64748b; margin-bottom:10px;">순원들의 성장 현황을 한눈에 모니터링합니다.</p>
-      <table class="admin-table">
-        <thead>
-          <tr><th>순원명</th><th>캐릭터</th><th>경험치 / 단계</th></tr>
-        </thead>
-        <tbody id="adminUserList"></tbody>
-      </table>
-    </div>
-    <button class="modal-close" onclick="closeModal('adminModal')">닫기</button>
+<div class="prayer-modal" id="prayerModal">
+  <div class="prayer-box">
+    <div class="prayer-title">🙏 기도 찌르기</div>
+    <div class="prayer-sub" id="prayerSub">순 안에서 성장이 필요한 지체에게 응원을 보내요</div>
+    <div class="member-list" id="memberList"></div>
+    <button class="prayer-cancel" onclick="closePrayerModal()">닫기</button>
   </div>
 </div>
-
-<div class="modal" id="prayerModal">
-  <div class="modal-box">
-    <div class="modal-title">🙏 기도 찌르기</div>
-    <p style="font-size:12px; color:#64748b; margin-bottom:12px;">성장이 더디거나 격려가 필요한 지체를 찔러 응원하세요!</p>
-    <div id="prayerList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    <button class="modal-close" onclick="closeModal('prayerModal')">닫기</button>
-  </div>
-</div>
-
-<div class="modal" id="escapeModal">
-  <div class="modal-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <span style="font-weight:900; font-size:15px; color:#1e293b;">🔐 성경 방탈출</span>
-      <span id="escapeTimer" style="font-size:12px; font-weight:800; color:#ef4444; background:#fef2f2; padding:2px 8px; border-radius:99px;">60초</span>
-    </div>
-    <div id="escapeQuestion" style="font-size:13px; padding:12px; background:#f8fafc; border-radius:12px; margin-bottom:12px; line-height:1.5;"></div>
-    <div id="escapeOptions" style="display:flex; flex-direction:column; gap:6px;"></div>
-    <div id="escapeFeedback" style="text-align:center; font-size:12px; margin-top:10px; font-weight:700;"></div>
-  </div>
-</div>
-
 
 <div class="app">
+  <!-- SCREEN 1: CHARACTER SELECT -->
   <div class="screen active" id="screen1">
     <div class="select-screen">
       <div class="select-title">
+        <div class="emoji-title">🌿</div>
         <h1>나만의 영적 성장<br>메이트 선택하기</h1>
-        <p>CCC Friends 친구를 선택하고 이름을 지어주세요</p>
+        <p>캐릭터를 선택하고 이름을 지어주세요</p>
       </div>
-      
       <div class="char-cards">
         <div class="char-card ko" onclick="selectChar('ko')">
-          <span class="check-mark">✓</span>
-          <div class="char-avatar"><canvas id="previewKo" width="56" height="56"></canvas></div>
+          <div class="check-mark">✓</div>
+          <div class="char-avatar"><canvas id="previewKo" width="52" height="52"></canvas></div>
           <div class="char-info">
             <div class="char-name">코 (Ko)</div>
-            <div class="char-desc">차분하고 지혜로운 리더형 여우.<br>언제나 말씀을 묵상하는 친구</div>
+            <div class="char-desc">차분하고 지혜로워요.<br>말씀을 사랑하는 여우 친구</div>
           </div>
-          <span class="char-badge" style="color:#ea580c;">여우</span>
+          <div class="char-badge">여우</div>
         </div>
-        
         <div class="char-card muni" onclick="selectChar('muni')">
-          <span class="check-mark">✓</span>
-          <div class="char-avatar"><canvas id="previewMuni" width="56" height="56"></canvas></div>
+          <div class="check-mark">✓</div>
+          <div class="char-avatar"><canvas id="previewMuni" width="52" height="52"></canvas></div>
           <div class="char-info">
             <div class="char-name">뮤니 (Muni)</div>
-            <div class="char-desc">작고 소중하며 사랑스러운 병아리.<br>기도의 자리를 늘 지키는 친구</div>
+            <div class="char-desc">따뜻하고 사랑스러워요.<br>기도를 좋아하는 병아리 친구</div>
           </div>
-          <span class="char-badge" style="color:#ca8a04;">병아리</span>
+          <div class="char-badge">병아리</div>
         </div>
-        
         <div class="char-card tas" onclick="selectChar('tas')">
-          <span class="check-mark">✓</span>
-          <div class="char-avatar"><canvas id="previewTas" width="56" height="56"></canvas></div>
+          <div class="check-mark">✓</div>
+          <div class="char-avatar"><canvas id="previewTas" width="52" height="52"></canvas></div>
           <div class="char-info">
             <div class="char-name">타스 (Tas)</div>
-            <div class="char-desc">듬직하고 에너제틱한 갈색 곰.<br>찬양과 순모임을 사랑하는 친구</div>
+            <div class="char-desc">활발하고 에너지 넘쳐요.<br>찬양을 사랑하는 곰 친구</div>
           </div>
-          <span class="char-badge" style="color:#78716c;">곰</span>
+          <div class="char-badge">곰</div>
         </div>
       </div>
-
       <div class="name-section">
         <label>✏️ 나의 메이트 이름 짓기</label>
-        <input type="text" class="name-input" id="nameInput" placeholder="예: 순장이, 영성이" maxlength="8">
+        <input type="text" class="name-input" id="nameInput" placeholder="이름을 입력하세요" maxlength="8">
       </div>
-      
-      <button class="start-btn" onclick="startGame()">🌱 영적 동행 시작하기</button>
+      <button class="start-btn" onclick="startGame()">🌱 시작하기</button>
+
+      <!-- Admin Login Button -->
+      <div style="text-align: center; margin-top: 24px;">
+        <button onclick="openAdminLoginModal()" style="background: none; border: none; color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer; outline: none;">
+          🔑 관리자 로그인
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- SCREEN 2: MAIN GAME -->
   <div class="screen" id="screen2">
     <div class="main-screen">
       <div class="top-bar">
-        <div class="top-title" onclick="openAdminModal()" style="cursor:pointer; display:flex; align-items:center; gap:4px;">
-          <span>🌿 CCC 메이트 방</span><small style="font-size:10px; color:#94a3b8; font-weight:normal;">[관리자]</small>
-        </div>
-        <div class="top-btns">
-          <button class="top-btn" onclick="resetGame()">초기화</button>
-        </div>
+        <button class="reset-btn" onclick="goBackToSelect()">◀ 뒤로</button>
+        <div class="top-title" style="font-size: 15px;">🌿 영적 성장 메이트</div>
+        <button class="reset-btn" onclick="resetGame()">🔄 초기화</button>
       </div>
 
-      <div class="game-container">
-        <div class="vertical-exp-wrapper">
-          <div class="v-exp-label">EXP GROWTH BAR</div>
-          <div class="v-exp-bar-bg">
-            <div class="v-exp-bar-fill" id="vExpFill"></div>
-          </div>
-          <div class="v-exp-pct" id="vExpPct">0%</div>
-        </div>
-
-        <div class="room-card" id="roomCard">
-          <div class="room-bg-layer" id="roomBgLayer"></div>
-          <div class="decor-layer" id="decorLayer"></div>
+      <!-- Character Stage (flex layout supporting room + vertical exp bar) -->
+      <div class="stage-card" id="stageCard" style="display: flex; flex-direction: row; align-items: stretch; gap: 14px; min-height: 250px;">
+        
+        <!-- Left: Character canvas and Room Layer -->
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+          <!-- Sticker & Furniture Layer -->
+          <div class="sticker-layer" id="stickerLayer" style="position: absolute; top:0; left:0; right:0; bottom:0; pointer-events: none; z-index: 5;"></div>
           
-          <canvas id="charCanvas" width="180" height="180"></canvas>
-          
-          <div class="char-label-zone">
-            <div class="char-given-name" id="displayName">메이트</div>
-            <div class="stage-badge" id="stageBadge">씨앗 단계</div>
+          <div class="char-stage-display" style="display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; z-index: 2;">
+            <canvas id="charCanvas" width="180" height="180"></canvas>
+            <div class="char-label">
+              <div class="char-given-name" id="displayName">메이트</div>
+              <div class="stage-badge" id="stageBadge">🌱 씨앗 단계</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="info-summary">
-        <div>현재 경험치: <b id="textExp">0 EXP</b></div>
-        <div>남은 목표: <span id="textNextRem">50 EXP</span></div>
-      </div>
+        <!-- Right: Vertical EXP Progress Bar -->
+        <div id="expBarContainer" style="width: 24px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #f8fafc; border-radius: 99px; padding: 12px 4px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.05); border: 2px solid #e2e8f0; position: relative; z-index: 6; flex-shrink: 0;" title="0 EXP">
+          <div style="font-size: 8px; font-weight: 900; color: #64748b; transform: rotate(-90deg); white-space: nowrap; margin-bottom: 12px; margin-top: 6px;">EXP</div>
+          <!-- Track -->
+          <div style="flex: 1; width: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; position: relative;">
+            <!-- Fill -->
+            <div id="verticalExpFill" style="width: 100%; height: 0%; border-radius: 99px; background: linear-gradient(180deg, #a78bfa, #7c3aed); transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden;">
+              <!-- Shimmer -->
+              <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.45), transparent); animation: shimmerVert 2s linear infinite;"></div>
+            </div>
+          </div>
+          <!-- EXP text display -->
+          <div id="verticalExpNum" style="font-family: 'Nunito', sans-serif; font-size: 9px; font-weight: 900; color: #7c3aed; margin-top: 8px; text-align: center; line-height: 1;">0</div>
+        </div>
 
-      <div class="activity-btns">
-        <button class="act-btn" onclick="addEXP(15,'🏃 땅따먹기 운동 완료!',this)">
-          <span class="act-icon">🏃</span>
-          <span class="act-label">땅따먹기<br>(운동)</span>
-          <span class="act-exp">+15</span>
-        </button>
-        <button class="act-btn" onclick="addEXP(20,'📖 큐티 말씀 인증 완료!',this)">
-          <span class="act-icon">📖</span>
-          <span class="act-label">큐티인증<br>(말씀)</span>
-          <span class="act-exp">+20</span>
-        </button>
-        <button class="act-btn" onclick="addEXP(30,'🤝 셋로그 순모임 완료!',this)">
-          <span class="act-icon">🤝</span>
-          <span class="act-label">셋로그<br>(순모임)</span>
-          <span class="act-exp">+30</span>
-        </button>
-        <button class="act-btn" onclick="startEscapeGame()">
-          <span class="act-icon">🔐</span>
-          <span class="act-label">성경방탈출<br>(놀이)</span>
-          <span class="act-exp">+25</span>
-        </button>
       </div>
-
+      
+      <!-- Activity Buttons -->
+      <div class="activity-section">
+        <div class="section-title">💪 활동 인증하기</div>
+        <div class="activity-btns">
+          <button class="act-btn" onclick="gainEXP(15,'운동 완료! 💪',this)">
+            <span class="act-icon">🏃</span>
+            <span class="act-label">운동<br>셋로그</span>
+            <span class="act-exp">+15</span>
+          </button>
+          <button class="act-btn" onclick="gainEXP(20,'말씀 읽기 완료! 📖',this)">
+            <span class="act-icon">📖</span>
+            <span class="act-label">말씀<br>읽기</span>
+            <span class="act-exp">+20</span>
+          </button>
+          <button class="act-btn" onclick="gainEXP(30,'순모임 인증! 🤝',this)">
+            <span class="act-icon">🤝</span>
+            <span class="act-label">순모임<br>인증</span>
+            <span class="act-exp">+30</span>
+          </button>
+          <button class="act-btn" onclick="openPlayMenuModal()">
+            <span class="act-icon">🎮</span>
+            <span class="act-label">메이트<br>놀이마당</span>
+            <span class="act-exp">인증</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Social Buttons -->
+      <div class="section-title">💝 친구와 함께</div>
       <div class="social-section">
         <button class="social-btn" onclick="openPrayerModal()">
-          <span>🙏 기도 찌르기</span>
+          <span class="social-icon">🙏</span>
+          <span class="social-label">기도 찌르기</span>
+          <span class="social-sub">순 지체 응원</span>
         </button>
-        <button class="social-btn" onclick="toggleShop()">
-          <span>🎨 인테리어 상점</span>
+        <button class="social-btn" onclick="toggleStickerShop()">
+          <span class="social-icon">🎨</span>
+          <span class="social-label">방 꾸미기</span>
+          <span class="social-sub">벽지 & 가구</span>
         </button>
       </div>
 
+      <!-- Sticker & Furniture Shop -->
       <div class="sticker-shop" id="stickerShop">
-        <div class="shop-tabs">
-          <button class="shop-tab active" onclick="changeTab('furniture', this)">🪑 가구</button>
-          <button class="shop-tab" onclick="changeTab('poster', this)">🖼️ 포스터/소품</button>
-          <button class="shop-tab" onclick="changeTab('wallpaper', this)">🧱 배경지</button>
+        <!-- Tabs -->
+        <div style="display:flex; border-bottom:2px solid #e2e8f0; margin-bottom:12px; gap:8px;">
+          <button onclick="switchShopTab('stickers')" id="tabBtn_stickers" style="flex:1; padding:8px; border:none; background:none; font-weight:800; font-size:12px; cursor:pointer; color:#7c3aed; border-bottom:2px solid #7c3aed; outline:none; font-family:inherit;">🎀 스티커</button>
+          <button onclick="switchShopTab('furniture')" id="tabBtn_furniture" style="flex:1; padding:8px; border:none; background:none; font-weight:800; font-size:12px; cursor:pointer; color:#64748b; outline:none; font-family:inherit;">🛋️ 가구/소품</button>
+          <button onclick="switchShopTab('wallpaper')" id="tabBtn_wallpaper" style="flex:1; padding:8px; border:none; background:none; font-weight:800; font-size:12px; cursor:pointer; color:#64748b; outline:none; font-family:inherit;">🎨 벽지</button>
         </div>
         
-        <div class="shop-pane active" id="pane-furniture"></div>
-        <div class="shop-pane" id="pane-poster"></div>
-        <div class="shop-pane" id="pane-wallpaper"></div>
+        <div style="font-size:10px; color:#94a3b8; margin-bottom:12px; text-align:center; line-height:1.4;">
+          💡 아이템을 눌러 방에 배치하고, 원하는 곳으로 <b>드래그</b> 하세요!<br>(지우려면 아이템을 <b>두 번 클릭/탭</b> 하세요)
+        </div>
+
+        <!-- Shop Tab Contents -->
+        <div id="shopContent_stickers" class="shop-tab-content">
+          <div class="sticker-grid" id="stickerGrid"></div>
+        </div>
+        <div id="shopContent_furniture" class="shop-tab-content" style="display:none;">
+          <div class="sticker-grid" id="furnitureGrid"></div>
+        </div>
+        <div id="shopContent_wallpaper" class="shop-tab-content" style="display:none;">
+          <div class="sticker-grid" id="wallpaperGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESCAPE GAME MODAL -->
+<div id="escapeModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10003;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div id="escapeBox" style="background:white;border-radius:28px;padding:28px;max-width:340px;width:92%;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#1e293b;">🔐 성경 방탈출</div>
+      <div id="escapeTimer" style="font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:#7c3aed;background:#f5f3ff;padding:4px 12px;border-radius:99px;">⏱ 60초</div>
+    </div>
+    <div id="escapeProgress" style="display:flex;gap:6px;margin-bottom:16px;"></div>
+    <div id="escapeQuestion" style="font-size:14px;color:#1e293b;line-height:1.7;background:#f8fafc;border-radius:16px;padding:16px;margin-bottom:16px;font-weight:500;"></div>
+    <div id="escapeOptions" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <div id="escapeFeedback" style="margin-top:12px;font-size:13px;text-align:center;min-height:20px;"></div>
+  </div>
+</div>
+
+<!-- PLAY MENU MODAL -->
+<div id="playMenuModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10001;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:28px;padding:24px 28px;max-width:340px;width:92%;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div style="font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;color:#1e293b;">🎮 메이트 놀이마당</div>
+      <button onclick="closePlayMenuModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8;line-height:1;">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Escape Room Card -->
+      <div onclick="selectPlayOption('escape')" style="background:#f5f3ff;border:2px solid #ddd6fe;border-radius:20px;padding:16px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:14px;" onmouseenter="this.style.borderColor='#7c3aed'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='#ddd6fe'; this.style.transform='none';">
+        <div style="font-size:32px;">🔐</div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;color:#5b21b6;">성경 방탈출</div>
+          <div style="font-size:11px;color:#7c3aed;margin-top:2px;">60초 동안 성경 퀴즈 탈출! (+25 EXP)</div>
+        </div>
+      </div>
+      <!-- Balance Game Card -->
+      <div onclick="selectPlayOption('balance')" style="background:#fff7ed;border:2px solid #ffedd5;border-radius:20px;padding:16px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:14px;" onmouseenter="this.style.borderColor='#ea580c'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='#ffedd5'; this.style.transform='none';">
+        <div style="font-size:32px;">⚖️</div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;color:#9a3412;">크리스천 밸런스 게임</div>
+          <div style="font-size:11px;color:#ea580c;margin-top:2px;">대학생 크리스천의 현실 고민 소통방</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BALANCE GAME MODAL -->
+<div id="balanceGameModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10002;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:#f8fafc;border-radius:28px;max-width:380px;width:94%;height:85vh;display:flex;flex-direction:column;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.15);">
+    
+    <!-- Modal Header -->
+    <div style="background:white;padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#1e293b;display:flex;align-items:center;gap:6px;">
+          ⚖️ 크리스천 밸런스 게임
+        </div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px;">캠퍼스 크리스천들의 진짜 이야기</div>
+      </div>
+      <button onclick="closeBalanceGameModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8;padding:4px;line-height:1;">✕</button>
+    </div>
+
+    <!-- Modal Body (Scrollable) -->
+    <div id="balanceModalBody" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;">
+      
+      <!-- Dilemma Card -->
+      <div style="background:white;border-radius:24px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,0.04);position:relative;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span id="balanceTopicNum" style="background:#ffedd5;color:#ea580c;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;">주제 #1</span>
+          <span id="balanceTotalVotes" style="font-size:11px;color:#94a3b8;">참여 0명</span>
+        </div>
+        
+        <h3 id="balanceQuestionText" style="font-size:15px;font-weight:800;color:#1e293b;line-height:1.5;margin-bottom:20px;text-align:center;word-break:keep-all;">
+          넌크리스천 이성과의 연애, 어디까지 가능?
+        </h3>
+
+        <!-- Voting Buttons -->
+        <div id="balanceVotingArea" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+          <!-- Option A -->
+          <button id="btnOptionA" onclick="voteBalance('A')" style="width:100%;background:#f0f9ff;border:2px solid #bae6fd;border-radius:18px;padding:14px 16px;cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:all 0.25s;outline:none;">
+            <div id="fillA" style="position:absolute;top:0;left:0;bottom:0;width:0%;background:#bae6fd;opacity:0.4;transition:width 0.8s cubic-bezier(0.1, 0.8, 0.3, 1);"></div>
+            <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-weight:700;pointer-events:none;">
+              <span id="textOptionA" style="font-size:12px;color:#0369a1;word-break:keep-all;line-height:1.4;">옵션 A</span>
+              <span id="percentA" style="font-size:14px;color:#0369a1;display:none;font-family:'Nunito',sans-serif;font-weight:900;">0%</span>
+            </div>
+          </button>
+
+          <!-- Option B -->
+          <button id="btnOptionB" onclick="voteBalance('B')" style="width:100%;background:#fff1f2;border:2px solid #fecdd3;border-radius:18px;padding:14px 16px;cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:all 0.25s;outline:none;">
+            <div id="fillB" style="position:absolute;top:0;left:0;bottom:0;width:0%;background:#fecdd3;opacity:0.4;transition:width 0.8s cubic-bezier(0.1, 0.8, 0.3, 1);"></div>
+            <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-weight:700;pointer-events:none;">
+              <span id="textOptionB" style="font-size:12px;color:#be123c;word-break:keep-all;line-height:1.4;">옵션 B</span>
+              <span id="percentB" style="font-size:14px;color:#be123c;display:none;font-family:'Nunito',sans-serif;font-weight:900;">0%</span>
+            </div>
+          </button>
+        </div>
+        
+        <div id="votedBadge" style="display:none;text-align:center;font-size:11px;color:#10b981;font-weight:700;margin:10px 0;">
+          ✨ 투표 성공! 소중한 생각 고마워요 (+10 EXP)
+        </div>
+
+        <!-- Navigation -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-top:1px solid #f1f5f9;padding-top:12px;">
+          <button onclick="prevBalanceTopic()" style="background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:4px;">
+            ◀ 이전 고민
+          </button>
+          <button onclick="nextBalanceTopic()" style="background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:4px;">
+            다음 고민 ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- Comments Section -->
+      <div style="background:white;border-radius:24px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,0.04);flex:1;display:flex;flex-direction:column;gap:12px;min-height:260px;">
+        <h4 style="font-size:13px;font-weight:800;color:#475569;">💬 익명 소통방</h4>
+        
+        <!-- Comment Input Form -->
+        <div style="display:flex;gap:8px;flex-shrink:0;">
+          <input type="text" id="balanceCommentInput" placeholder="익명으로 소통해보세요..." maxlength="50" style="flex:1;padding:10px 14px;border:2px solid #e2e8f0;border-radius:14px;font-size:12px;outline:none;font-family:inherit;">
+          <button onclick="addBalanceComment()" style="background:#7c3aed;color:white;border:none;border-radius:14px;padding:0 16px;font-size:12px;font-weight:700;cursor:pointer;">등록</button>
+        </div>
+
+        <!-- Comments List -->
+        <div id="balanceCommentsList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px;">
+          <!-- Renders dynamically -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminLoginModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10005;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:28px;padding:28px;max-width:320px;width:90%;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#1e293b;">🔑 관리자 로그인</div>
+      <button onclick="closeAdminLoginModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8;line-height:1;">✕</button>
+    </div>
+    <div style="margin-bottom:16px;">
+      <label style="font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:6px;">비밀번호 입력(soon)</label>
+      <input type="password" id="adminPasswordInput" placeholder="비밀번호를 입력하세요" style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:14px;font-size:14px;outline:none;font-family:inherit;" onkeydown="if(event.key==='Enter') submitAdminLogin()">
+    </div>
+    <div id="adminLoginError" style="font-size:11px;color:#ef4444;margin-bottom:12px;display:none;text-align:center;">비밀번호가 올바르지 않습니다.</div>
+    <button onclick="submitAdminLogin()" style="width:100%;padding:12px;border:none;border-radius:16px;background:#7c3aed;color:white;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">로그인</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD MODAL -->
+<div id="adminDashboardModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10006;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:28px;max-width:380px;width:94%;height:80vh;display:flex;flex-direction:column;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.15);">
+    <!-- Header -->
+    <div style="background:white;padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#1e293b;display:flex;align-items:center;gap:6px;">
+          🛡️ 관리자 대시보드
+        </div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px;">등록된 청년/순원 경험치 현황</div>
+      </div>
+      <button onclick="closeAdminDashboardModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8;padding:4px;line-height:1;">✕</button>
+    </div>
+
+    <!-- Body -->
+    <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;">
+      
+      <!-- Search Box -->
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <input type="text" id="adminSearchInput" oninput="renderAdminUsers()" placeholder="이름으로 검색..." style="flex:1;padding:8px 12px;border:2px solid #e2e8f0;border-radius:12px;font-size:12px;outline:none;font-family:inherit;">
+      </div>
+
+      <!-- Users List -->
+      <div style="flex:1;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#f8fafc;display:grid;grid-template-columns:2fr 2fr 1fr;padding:10px 14px;border-bottom:1px solid #e2e8f0;font-size:11px;font-weight:800;color:#475569;flex-shrink:0;">
+          <span>이름 (캐릭터)</span>
+          <span>단계</span>
+          <span style="text-align:right;">경험치</span>
+        </div>
+        <div id="adminUserListContent" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;">
+          <!-- Renders dynamically -->
+        </div>
+      </div>
+
+      <!-- Admin Controls -->
+      <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+        <div style="font-size:12px;font-weight:800;color:#5b21b6;">⚙️ 테스트 기능 (경험치 조작)</div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="adjustAdminExp(100)" style="flex:1;padding:8px;border:none;border-radius:10px;background:#7c3aed;color:white;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">+100 EXP</button>
+          <button onclick="adjustAdminExp(500)" style="flex:1;padding:8px;border:none;border-radius:10px;background:#7c3aed;color:white;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">+500 EXP</button>
+          <button onclick="adjustAdminExp(-100)" style="flex:1;padding:8px;border:none;border-radius:10px;background:#94a3b8;color:white;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">-100 EXP</button>
+        </div>
+        <div style="font-size:10px;color:#7c3aed;text-align:center;line-height:1.3;">(조작 버튼 클릭 시 '나(로그인한 사용자)'의 경험치에 즉시 반영됩니다)</div>
       </div>
 
     </div>
@@ -329,578 +554,1496 @@
 </div>
 
 <script>
-// 캐릭터 성장단계 정의
 const STAGES = [
-  { min: 0,   max: 50,  name: '씨앗 단계', emoji: '🌱', desc: '작은 씨앗입니다. 말씀과 기도로 자라날 준비가 되었습니다!' },
-  { min: 51,  max: 130, name: '새싹 단계', emoji: '🌿', desc: '새싹이 움텄습니다! 순모임과 배움을 통해 잎이 돋아납니다.' },
-  { min: 131, max: 250, name: '성장 나무', emoji: '🪴', desc: '단단한 작은 나무가 되어 신앙의 뿌리가 깊어지기 시작합니다.' },
-  { min: 251, max: 450, name: '풍성 열매', emoji: '🍎', desc: '가지를 넓혀 다른 지체들에게 그늘을 제공하고 열매를 맺습니다!' },
-  { min: 451, max: 9999,name: '영적 메이트', emoji: '⭐', desc: '완전한 동행자 모습으로 성장했습니다! 순장으로 세워질 군사입니다.' }
+  { min:0,   max:50,  name:'씨앗',     emoji:'🌱', desc:'작은 씨앗 단계예요. 첫 걸음을 내딛었어요!' },
+  { min:51,  max:120, name:'새싹',     emoji:'🌿', desc:'새싹이 나왔어요! 말씀의 물을 먹고 자라나요.' },
+  { min:121, max:220, name:'작은 나무',emoji:'🪴', desc:'작은 나무가 됐어요! 뿌리가 깊어지고 있어요.' },
+  { min:221, max:350, name:'큰 나무',  emoji:'🌲', desc:'큰 나무로 성장했어요! 그늘을 만들 수 있어요.' },
+  { min:351, max:500, name:'열매',     emoji:'🍎', desc:'열매를 맺었어요! 풍성한 결실의 단계예요.' },
+  { min:501, max:700, name:'아기',     emoji:'👶', desc:'캐릭터의 아기 모습이 나타났어요! 놀라워요!' },
+  { min:701, max:9999,name:'완성',     emoji:'⭐', desc:'완전한 캐릭터로 성장 완료! 영적 챔피언!' },
 ];
 
-// 3번 요구사항: 가구, 포스터, 배경지 데이터베이스 구성
-const SHOP_ITEMS = {
-  furniture: [
-    { id: 'f1', item: '🪑', name: '나무의자', stage: 0, type: 'css', style: 'bottom:15%; left:12%; font-size:32px;' },
-    { id: 'f2', item: '🛋️', name: '소파', stage: 1, type: 'css', style: 'bottom:12%; right:10%; font-size:40px;' },
-    { id: 'f3', item: '🩵', name: '쿠션', stage: 1, type: 'css', style: 'bottom:15%; right:15%; font-size:20px;' },
-    { id: 'f4', item: '🪟', name: '창문', stage: 2, type: 'css', style: 'top:15%; left:10%; font-size:36px;' },
-    { id: 'f5', item: '🪴', name: '화분', stage: 2, type: 'css', style: 'bottom:14%; left:38%; font-size:24px;' },
-    { id: 'f6', item: '📚', name: '책장', stage: 3, type: 'css', style: 'bottom:25%; left:5%; font-size:36px;' }
-  ],
-  poster: [
-    { id: 'p1', item: '✝️', name: '십자가', stage: 0, type: 'css', style: 'top:12%; left:45%; font-size:26px;' },
-    { id: 'p2', item: '🖼️', name: '순 포스터', stage: 1, type: 'css', style: 'top:20%; right:15%; font-size:28px;' },
-    { id: 'p3', item: '🎈', name: '풍선', stage: 2, type: 'css', style: 'top:10%; right:8%; font-size:24px;' },
-    { id: 'p4', item: '⏰', name: '시계', stage: 2, type: 'css', style: 'top:8%; left:25%; font-size:22px;' },
-    { id: 'p5', item: '🎵', name: '음표', stage: 3, type: 'css', style: 'top:35%; left:40%; font-size:20px;' },
-    { id: 'p6', item: '👑', name: '왕관', stage: 4, type: 'css', style: 'top:5%; left:46%; font-size:20px;' }
-  ],
-  wallpaper: [
-    { id: 'w1', item: '🥛', name: '밀크화이트', stage: 0, type: 'bg', color: '#f8fafc' },
-    { id: 'w2', item: '🩵', name: '하늘하늘방', stage: 1, type: 'bg', color: '#e0f2fe' },
-    { id: 'w3', item: '🩷', name: '러블리핑크', stage: 2, type: 'bg', color: '#fce7f3' },
-    { id: 'w4', item: '💚', name: '올리브그린', stage: 3, type: 'bg', color: '#dcfce7' },
-    { id: 'w5', item: '💛', name: '선샤인옐로', stage: 4, type: 'bg', color: '#fef9c3' }
-  ]
+const STICKERS = [
+  {emoji:'✝️',unlockStage:0},{emoji:'🙏',unlockStage:0},{emoji:'❤️',unlockStage:0},
+  {emoji:'📖',unlockStage:1},{emoji:'🕊️',unlockStage:1},{emoji:'⭐',unlockStage:1},
+  {emoji:'🌟',unlockStage:2},{emoji:'🎵',unlockStage:2},{emoji:'🌈',unlockStage:2},
+  {emoji:'👑',unlockStage:3},{emoji:'🔥',unlockStage:3},{emoji:'🌊',unlockStage:4},
+  {emoji:'🌸',unlockStage:4},{emoji:'🎀',unlockStage:5},{emoji:'💎',unlockStage:5},
+  {emoji:'🦋',unlockStage:6},{emoji:'✨',unlockStage:6},{emoji:'🕌',unlockStage:6},
+];
+
+// Room wallpapers definition
+const WALLPAPER_LIST = [
+  { key: 'default', name: '그라데이션', emoji: '🌸', unlockStage: 0 },
+  { key: 'warmYellow', name: '아늑한노랑', emoji: '🟡', unlockStage: 0 },
+  { key: 'mintRoom', name: '상큼한민트', emoji: '🟢', unlockStage: 1 },
+  { key: 'modernGray', name: '모던격자', emoji: '⬜', unlockStage: 2 },
+  { key: 'nightRoom', name: '차분한밤', emoji: '🔵', unlockStage: 3 }
+];
+
+const WALLPAPERS = {
+  default: 'linear-gradient(135deg, #fce7f3 0%, #e0f2fe 50%, #dcfce7 100%)',
+  warmYellow: '#fef3c7',
+  mintRoom: '#dcfce7',
+  modernGray: 'repeating-linear-gradient(0deg, #f1f5f9, #f1f5f9 1px, transparent 1px, transparent 20px), repeating-linear-gradient(90deg, #f1f5f9, #f1f5f9 1px, transparent 1px, transparent 20px), #ffffff',
+  nightRoom: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)'
 };
 
-// 2번 요구사항: 시뮬레이션용 순원 데이터베이스 (관리자창 노출용)
-let squadData = [
-  { name: '김순장', char: 'ko', exp: 480, decor: [] },
-  { name: '이순원', char: 'muni', exp: 35, decor: [] },
-  { name: '박기쁨', char: 'tas', exp: 125, decor: [] },
-  { name: '정말씀', char: 'ko', exp: 210, decor: [] },
-  { name: '최기도', char: 'muni', exp: 62, decor: [] }
+// Room furniture & decors definition
+const FURNITURES = [
+  { emoji: '🛋️', name: '소파', unlockStage: 0 },
+  { emoji: '🪴', name: '화분', unlockStage: 0 },
+  { emoji: '🛏️', name: '침대', unlockStage: 1 },
+  { emoji: '📚', name: '책장', unlockStage: 1 },
+  { emoji: '💡', name: '스탠드', unlockStage: 2 },
+  { emoji: '🖼️', name: '들판액자', unlockStage: 2 },
+  { emoji: '✝️', name: '십자가액자', unlockStage: 3 },
+  { emoji: '🧸', name: '인형', unlockStage: 3 },
+  { emoji: '🪟', name: '창문', unlockStage: 4 },
+  { emoji: '🧺', name: '바구니', unlockStage: 5 }
+];
+
+// Simulated squad members
+const SQUAD_MEMBERS = [
+  { name:'채은', char:'muni', exp: 12 },
+  { name:'지훈', char:'ko',   exp: 45 },
+  { name:'민서', char:'tas',  exp: 78 },
+  { name:'재원', char:'ko',   exp: 130 },
+  { name:'하은', char:'muni', exp: 220 },
+  { name:'준호', char:'tas',  exp: 8 },
 ];
 
 const ESCAPE_QUESTIONS = [
-  { q: '예수님이 제자들과 마지막 만찬을 나누신 예루살렘의 장소는?', opts: ['골고다 언덕', '마가의 다락방', '겟세마네 동산', '베다니 마을'], ans: 1, info: '마가복음 14:15' },
-  { q: '성경의 첫 번째 책인 창세기의 총 장수는 몇 장인가요?', opts: ['40장', '50장', '60장', '65장'], ans: 1, info: '창세기 총 50장' },
-  { q: '다윗의 가장 친한 친구이자 사울 왕의 아들이었던 인물은?', opts: ['요나단', '솔로몬', '압살롬', '나단'], ans: 0, info: '사무엘상 18:1' },
-  { q: '신약성경 중 바울의 고백인 "항상 기뻐하라, 쉬지 말고 기도하라..."가 나오는 책은?', opts: ['로마서', '갈라디아서', '데살로니가전서', '에베소서'], ans: 2, info: '데살로니가전서 5:16-17' }
+  { q:'예수님이 세례를 받으신 강은?', opts:['갈릴리','요단강','유프라테스','나일강'], ans:1, verse:'마태복음 3:13' },
+  { q:'다윗이 골리앗을 물리칠 때 사용한 것은?', opts:['칼','창','물매돌','활'], ans:2, verse:'사무엘상 17:49' },
+  { q:'모세가 받은 십계명은 몇 개?', opts:['5개','8개','10개','12개'], ans:2, verse:'출애굽기 20장' },
+  { q:'예수님의 열두 제자 중 세리 출신은?', opts:['베드로','마태','요한','빌립'], ans:1, verse:'마태복음 9:9' },
+  { q:'"여호와는 나의 목자시니" — 이 시편은 몇 편?', opts:['22편','23편','24편','91편'], ans:1, verse:'시편 23:1' },
+  { q:'바울이 선교 여행 중 처음 방문한 섬은?', opts:['구브로','몰타','크레타','로도스'], ans:0, verse:'사도행전 13:4' },
+  { q:'요나가 탄 배는 어디로 가던 배였나?', opts:['니느웨','다시스','욥바','룻다'], ans:1, verse:'요나 1:3' },
+  { q:'성령의 열매가 아닌 것은?', opts:['사랑','용기','화평','절제'], ans:1, verse:'갈라디아서 5:22' },
+  { q:'예수님이 오병이어로 먹이신 사람 수는?', opts:['2000명','3000명','4000명','5000명'], ans:3, verse:'마태복음 14:21' },
+  { q:'"태초에 하나님이 천지를..." — 이 말씀의 책은?', opts:['출애굽기','창세기','요한복음','시편'], ans:1, verse:'창세기 1:1' },
 ];
 
-let state = { char: null, name: '', exp: 0, stage: 0, decor: [], bg: '#f8fafc' };
-let escapeState = { current: 0, timer: null, timeLeft: 60 };
-let selectedChar = null;
-
-window.onload = function() {
-  drawPreviews();
-  if (loadGame()) {
-    showScreen('screen2');
-    updateUI();
+// Balance Game Dilemmas
+const BALANCE_TOPICS = [
+  {
+    id: 1,
+    question: "넌크리스천 이성과의 연애, 어디까지 가능?",
+    optA: "가치관 차이로 절대 불가! 무조건 크리스천만!",
+    optB: "나의 신앙을 존중해주고 배려해주면 연애는 가능!",
+    votesA: 42,
+    votesB: 58,
+    defaultComments: [
+      { nick: "기도하는 병아리", text: "솔직히 나중에 결혼까지 생각하면 처음부터 크리스천 만나는 게 마음 편해요 ㅠㅠ" },
+      { nick: "큐티하는 순장", text: "신앙을 존중해준다고 해도 일요일 데이트나 깊은 가치관을 나눌 때 외로움이 생기더라고요." },
+      { nick: "새벽기도 온 순원", text: "연애하면서 자연스럽게 전도한 선배들도 많아요! 서로 선한 영향력 주면 괜찮지 않을까요?" }
+    ]
+  },
+  {
+    id: 2,
+    question: "시험 기간 직전 주일, 나의 선택은?",
+    optA: "시험 전날이라도 대면 주일 예배는 무조건 현장 사수!",
+    optB: "이번 주만 온라인/녹화 예배로 드리고 독서실 행!",
+    votesA: 64,
+    votesB: 36,
+    defaultComments: [
+      { nick: "찬양하는 곰", text: "현장예배 1시간 다녀오면 영적으로 회복되고 공부가 더 잘되는 느낌입니다." },
+      { nick: "학점 챙기는 순장", text: "솔직히 마음 급해서 예배 때 딴생각 할 바엔 빨리 공부하고 다음 주에 온전히 드리는 게 나은 듯요.." },
+      { nick: "성경 읽는 여우", text: "우선순위의 싸움인 것 같아요! 예배 1시간 드린다고 시험 결과가 바뀌진 않으니까요!" }
+    ]
+  },
+  {
+    id: 3,
+    question: "대학 새내기 술자리 참여 기준은?",
+    optA: "술은 절대 사절! 분위기만 맞추며 탄산음료만 마신다",
+    optB: "친목 도모와 대인관계를 위해 1~2잔 가벼운 음주는 오케이",
+    votesA: 48,
+    votesB: 52,
+    defaultComments: [
+      { nick: "탄산 러버 순원", text: "진짜 콜라만 마셔도 사이다 텐션으로 끝까지 잘 놀 수 있습니다 ㅋㅋㅋ 눈치 안 봐도 돼요!" },
+      { nick: "인싸 큐티맨", text: "처음 만나는 자리에서 가볍게 짠만 하는 수준의 한두 잔은 지혜로운 처세인 것 같기도 해요." },
+      { nick: "교회 누나", text: "처음부터 술 안 마신다고 솔직하고 단호하게 선언해 두는 게 나중을 위해서도 훨씬 편해요." }
+    ]
+  },
+  {
+    id: 4,
+    question: "더 피하고 싶은 곤란한 관계는?",
+    optA: "매일 카톡하고 전화하며 살뜰히 챙겨주는 집착 순장",
+    optB: "연락도 안 보고 모임 불러도 리액션 없는 읽씹 순원",
+    votesA: 28,
+    votesB: 72,
+    defaultComments: [
+      { nick: "소통왕 병아리", text: "읽씹 당하면 멘탈 나가요.. 차라리 관심 폭발하는 순장이 훨씬 고마울 것 같습니다 ㅋㅋㅋ" },
+      { nick: "조용한 여우", text: "집착 순장은 너무 부담스러워요... 사생활이 하나도 없는 느낌 ㅠㅠ" },
+      { nick: "순장 화이팅", text: "리액션 아예 없는 순원 데리고 순모임 해본 분들은 아실 겁니다.. 진짜 영혼 가출해요." }
+    ]
   }
+];
+
+let state = { char:null, name:'', exp:0, stage:0, stickers:[], decorations:[], wallpaper:'default' };
+let escapeState = { active:false, questions:[], current:0, correct:0, timer:null, timeLeft:60 };
+let stickerOpen = false;
+
+let balanceState = {
+  currentIdx: 0,
+  votes: {}, // maps topicId -> 'A' or 'B'
+  customComments: {} // maps topicId -> array of comment objects { nick, text }
 };
 
-function saveGame() { localStorage.setItem('ccc_friends_save', JSON.stringify(state)); }
-function loadGame() {
-  const data = localStorage.getItem('ccc_friends_save');
-  if (data) { state = JSON.parse(data); return true; }
+const NICK_PREFIXES = ["기도하는", "큐티하는", "새벽기도 온", "찬양하는", "말씀 읽는", "성령 충만한", "감사하는", "전도하는", "은혜 가득한"];
+const NICK_SUFFIXES = ["순원", "순장", "병아리", "여우", "곰", "새내기", "청년", "동역자", "인싸"];
+
+function loadState() {
+  const s = localStorage.getItem('spiritualMateCCC');
+  if (s) { 
+    state = JSON.parse(s); 
+    // Ensure backwards compatibility with old saves
+    if (!state.decorations) state.decorations = [];
+    if (!state.wallpaper) state.wallpaper = 'default';
+    return true; 
+  }
   return false;
 }
-function resetGame() {
-  if (confirm('정말 방을 청소하고 처음부터 다시 시작하시겠습니까? 😢')) {
-    localStorage.removeItem('ccc_friends_save');
-    location.reload();
+function saveState() { localStorage.setItem('spiritualMateCCC', JSON.stringify(state)); }
+
+function loadBalanceState() {
+  const saved = localStorage.getItem('spiritualBalanceState');
+  if (saved) {
+    balanceState = JSON.parse(saved);
+  } else {
+    balanceState = { currentIdx: 0, votes: {}, customComments: {} };
   }
 }
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+function saveBalanceState() {
+  localStorage.setItem('spiritualBalanceState', JSON.stringify(balanceState));
 }
 
-// 1번 요구사항: 실제 사진 캐릭터 매칭 미리보기 렌더링
-function drawPreviews() {
-  drawFox('previewKo', 28, 28, 0.45);
-  drawChick('previewMuni', 28, 28, 0.45);
-  drawBear('previewTas', 28, 28, 0.45);
+window.onload = function() {
+  drawAllPreviews();
+  loadBalanceState();
+  if (loadState() && state.char && state.name) showScreen2();
+};
+
+// ====== PREVIEW DRAWINGS ======
+function drawAllPreviews() {
+  drawFoxPreview('previewKo');
+  drawChickPreview('previewMuni');
+  drawBearPreview('previewTas');
 }
 
-function selectChar(type) {
-  selectedChar = type;
-  document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
-  document.querySelector('.char-card.' + type).classList.add('selected');
+function drawFoxPreview(id) {
+  const c = document.getElementById(id), ctx = c.getContext('2d'), w=c.width, h=c.height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2+2;
+  // ears
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.moveTo(cx-14,cy-16); ctx.lineTo(cx-22,cy-28); ctx.lineTo(cx-6,cy-20); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+14,cy-16); ctx.lineTo(cx+22,cy-28); ctx.lineTo(cx+6,cy-20); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#fecdd3';
+  ctx.beginPath(); ctx.moveTo(cx-13,cy-17); ctx.lineTo(cx-19,cy-25); ctx.lineTo(cx-7,cy-20); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+13,cy-17); ctx.lineTo(cx+19,cy-25); ctx.lineTo(cx+7,cy-20); ctx.closePath(); ctx.fill();
+  // face
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.arc(cx,cy-2,17,0,Math.PI*2); ctx.fill();
+  // white muzzle
+  ctx.fillStyle='#fff7ed';
+  ctx.beginPath(); ctx.ellipse(cx,cy+6,9,6,0,0,Math.PI*2); ctx.fill();
+  // eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-6,cy-5,2.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+6,cy-5,2.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-5,cy-6,1,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+7,cy-6,1,0,Math.PI*2); ctx.fill();
+  // nose
+  ctx.fillStyle='#374151';
+  ctx.beginPath(); ctx.arc(cx,cy+2,1.5,0,Math.PI*2); ctx.fill();
+}
+
+function drawChickPreview(id) {
+  const c = document.getElementById(id), ctx = c.getContext('2d'), w=c.width, h=c.height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2+2;
+  // body
+  ctx.fillStyle='#fde68a';
+  ctx.beginPath(); ctx.arc(cx,cy+2,14,0,Math.PI*2); ctx.fill();
+  // head
+  ctx.beginPath(); ctx.arc(cx,cy-12,11,0,Math.PI*2); ctx.fill();
+  // tuft
+  ctx.fillStyle='#fbbf24';
+  ctx.beginPath(); ctx.ellipse(cx,cy-24,4,7,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx-5,cy-22,3,5,-0.4,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+5,cy-22,3,5,0.4,0,Math.PI*2); ctx.fill();
+  // wing stubs
+  ctx.fillStyle='#fbbf24';
+  ctx.beginPath(); ctx.ellipse(cx-16,cy+2,5,8,0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+16,cy+2,5,8,-0.3,0,Math.PI*2); ctx.fill();
+  // eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-4,cy-13,2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+4,cy-13,2,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-3,cy-14,0.8,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+5,cy-14,0.8,0,Math.PI*2); ctx.fill();
+  // beak
+  ctx.fillStyle='#f97316';
+  ctx.beginPath(); ctx.moveTo(cx-3,cy-10); ctx.lineTo(cx+3,cy-10); ctx.lineTo(cx,cy-7); ctx.closePath(); ctx.fill();
+}
+
+function drawBearPreview(id) {
+  const c = document.getElementById(id), ctx = c.getContext('2d'), w=c.width, h=c.height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2+2;
+  // ears
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.arc(cx-14,cy-18,9,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+14,cy-18,9,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#d6d3d1';
+  ctx.beginPath(); ctx.arc(cx-14,cy-18,5.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+14,cy-18,5.5,0,Math.PI*2); ctx.fill();
+  // face
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.arc(cx,cy-2,18,0,Math.PI*2); ctx.fill();
+  // muzzle
+  ctx.fillStyle='#d6d3d1';
+  ctx.beginPath(); ctx.ellipse(cx,cy+6,9,7,0,0,Math.PI*2); ctx.fill();
+  // eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-6,cy-5,2.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+6,cy-5,2.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-5,cy-6,1,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+7,cy-6,1,0,Math.PI*2); ctx.fill();
+  // nose
+  ctx.fillStyle='#374151';
+  ctx.beginPath(); ctx.ellipse(cx,cy+3,3,2,0,0,Math.PI*2); ctx.fill();
+}
+
+// ====== MAIN CHARACTER CANVAS ======
+function drawCharacter() {
+  const canvas = document.getElementById('charCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const s = state.stage;
+  if (s <= 4) drawTreeStage(ctx, canvas.width, canvas.height, s);
+  else if (s === 5) drawBabyChar(ctx, canvas.width, canvas.height);
+  else drawFullChar(ctx, canvas.width, canvas.height);
+}
+
+function drawTreeStage(ctx, w, h, stage) {
+  const seedY = h - 40 - stage * 6;
+  const seedR = 36 - stage * 3;
+  drawSeedFace(ctx, w/2, seedY, seedR, state.char);
+
+  if (stage >= 1) {
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(w/2, seedY - seedR - 2); ctx.lineTo(w/2, seedY - seedR - 30 - stage*10); ctx.stroke();
+  }
+  if (stage >= 2) {
+    const ty = seedY - seedR - 5;
+    ctx.fillStyle = '#a16207';
+    ctx.fillRect(w/2-6, ty-50, 12, 50);
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.arc(w/2, ty-55, 28+stage*5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath(); ctx.arc(w/2, ty-72, 18+stage*4, 0, Math.PI*2); ctx.fill();
+    if (stage >= 3) {
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath(); ctx.arc(w/2-25, ty-50, 22, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w/2+25, ty-50, 22, 0, Math.PI*2); ctx.fill();
+    }
+    if (stage >= 4) {
+      [[w/2-20,ty-60],[w/2+18,ty-65],[w/2,ty-80]].forEach(([fx,fy]) => {
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(fx,fy,8,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.beginPath(); ctx.arc(fx-2,fy-2,2.5,0,Math.PI*2); ctx.fill();
+      });
+    }
+  } else if (stage === 1) {
+    ctx.fillStyle = '#86efac';
+    ctx.beginPath(); ctx.ellipse(w/2+16, seedY-seedR-35, 14, 8, -0.4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath(); ctx.ellipse(w/2-14, seedY-seedR-42, 12, 7, 0.5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#bbf7d0';
+    ctx.beginPath(); ctx.ellipse(w/2, seedY-seedR-52, 7, 11, 0, 0, Math.PI*2); ctx.fill();
+  }
+}
+
+function drawSeedFace(ctx, cx, cy, r, char) {
+  ctx.fillStyle = 'rgba(0,0,0,0.06)';
+  ctx.beginPath(); ctx.ellipse(cx, cy+r+4, r*0.8, 4, 0, 0, Math.PI*2); ctx.fill();
+
+  if (char === 'ko') {
+    ctx.fillStyle = '#fb923c';
+    ctx.beginPath(); ctx.moveTo(cx-r*0.5,cy-r*0.6); ctx.lineTo(cx-r*0.85,cy-r*1.15); ctx.lineTo(cx-r*0.2,cy-r*0.75); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx+r*0.5,cy-r*0.6); ctx.lineTo(cx+r*0.85,cy-r*1.15); ctx.lineTo(cx+r*0.2,cy-r*0.75); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fecdd3';
+    ctx.beginPath(); ctx.moveTo(cx-r*0.5,cy-r*0.65); ctx.lineTo(cx-r*0.75,cy-r*1.05); ctx.lineTo(cx-r*0.22,cy-r*0.77); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx+r*0.5,cy-r*0.65); ctx.lineTo(cx+r*0.75,cy-r*1.05); ctx.lineTo(cx+r*0.22,cy-r*0.77); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fb923c';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff7ed';
+    ctx.beginPath(); ctx.ellipse(cx, cy+r*0.3, r*0.45, r*0.32, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#374151';
+    ctx.beginPath(); ctx.arc(cx, cy+r*0.15, r*0.08, 0, Math.PI*2); ctx.fill();
+  } else if (char === 'muni') {
+    ctx.fillStyle = '#fde68a';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.ellipse(cx, cy-r*0.95, r*0.2, r*0.38, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx-r*0.25, cy-r*0.88, r*0.15, r*0.25, -0.4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx+r*0.25, cy-r*0.88, r*0.15, r*0.25, 0.4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath(); ctx.moveTo(cx-r*0.18,cy+r*0.05); ctx.lineTo(cx+r*0.18,cy+r*0.05); ctx.lineTo(cx,cy+r*0.22); ctx.closePath(); ctx.fill();
+  } else {
+    ctx.fillStyle = '#a8a29e';
+    ctx.beginPath(); ctx.arc(cx-r*0.58, cy-r*0.72, r*0.3, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx+r*0.58, cy-r*0.72, r*0.3, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#d6d3d1';
+    ctx.beginPath(); ctx.arc(cx-r*0.58, cy-r*0.72, r*0.18, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx+r*0.58, cy-r*0.72, r*0.18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#a8a29e';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#d6d3d1';
+    ctx.beginPath(); ctx.ellipse(cx, cy+r*0.28, r*0.42, r*0.3, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#374151';
+    ctx.beginPath(); ctx.ellipse(cx, cy+r*0.12, r*0.13, r*0.09, 0, 0, Math.PI*2); ctx.fill();
+  }
+  // Shared eyes
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath(); ctx.arc(cx-r*0.3, cy-r*0.15, r*0.1, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+r*0.3, cy-r*0.15, r*0.1, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'white';
+  ctx.beginPath(); ctx.arc(cx-r*0.26, cy-r*0.19, r*0.04, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+r*0.34, cy-r*0.19, r*0.04, 0, Math.PI*2); ctx.fill();
+  // Smile
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = r*0.07; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx, cy+r*0.22, r*0.22, 0.25, Math.PI-0.25); ctx.stroke();
+  // Cheeks
+  ctx.fillStyle='rgba(255,120,120,0.28)';
+  ctx.beginPath(); ctx.ellipse(cx-r*0.52, cy+r*0.08, r*0.18, r*0.11, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+r*0.52, cy+r*0.08, r*0.18, r*0.11, 0, 0, Math.PI*2); ctx.fill();
+}
+
+function drawBabyChar(ctx, cx, cy) {
+  if (state.char === 'ko') drawBabyFox(ctx, cx, cy);
+  else if (state.char === 'muni') drawBabyChick(ctx, cx, cy);
+  else drawBabyBear(ctx, cx, cy);
+}
+
+function drawBabyFox(ctx, cx, cy) {
+  ctx.fillStyle='rgba(0,0,0,0.06)'; ctx.beginPath(); ctx.ellipse(cx,cy+58,32,5,0,0,Math.PI*2); ctx.fill();
+  // Tail
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.ellipse(cx+40,cy+35,14,22,-0.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff7ed';
+  ctx.beginPath(); ctx.ellipse(cx+42,cy+42,7,10,-0.4,0,Math.PI*2); ctx.fill();
+  // Body
+  ctx.fillStyle='#fb923c'; ctx.beginPath(); ctx.ellipse(cx,cy+28,28,34,0,0,Math.PI*2); ctx.fill();
+  // Chest
+  ctx.fillStyle='#fff7ed'; ctx.beginPath(); ctx.ellipse(cx,cy+30,14,18,0,0,Math.PI*2); ctx.fill();
+  // Ears
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.moveTo(cx-20,cy-26); ctx.lineTo(cx-34,cy-52); ctx.lineTo(cx-8,cy-28); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+20,cy-26); ctx.lineTo(cx+34,cy-52); ctx.lineTo(cx+8,cy-28); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#fecdd3';
+  ctx.beginPath(); ctx.moveTo(cx-19,cy-28); ctx.lineTo(cx-29,cy-46); ctx.lineTo(cx-10,cy-30); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+19,cy-28); ctx.lineTo(cx+29,cy-46); ctx.lineTo(cx+10,cy-30); ctx.closePath(); ctx.fill();
+  // Head
+  ctx.fillStyle='#fb923c'; ctx.beginPath(); ctx.arc(cx,cy-14,36,0,Math.PI*2); ctx.fill();
+  // Muzzle
+  ctx.fillStyle='#fff7ed'; ctx.beginPath(); ctx.ellipse(cx,cy+2,16,12,0,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-13,cy-18,5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+13,cy-18,5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-11,cy-20,2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+15,cy-20,2,0,Math.PI*2); ctx.fill();
+  // Nose
+  ctx.fillStyle='#374151'; ctx.beginPath(); ctx.arc(cx,cy-4,3,0,Math.PI*2); ctx.fill();
+  // Smile
+  ctx.strokeStyle='#374151'; ctx.lineWidth=2.5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy+2,6,0.2,Math.PI-0.2); ctx.stroke();
+  // Cheeks
+  ctx.fillStyle='rgba(251,146,60,0.35)';
+  ctx.beginPath(); ctx.ellipse(cx-22,cy-12,10,7,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+22,cy-12,10,7,0,0,Math.PI*2); ctx.fill();
+}
+
+function drawBabyChick(ctx, cx, cy) {
+  ctx.fillStyle='rgba(0,0,0,0.06)'; ctx.beginPath(); ctx.ellipse(cx,cy+58,28,5,0,0,Math.PI*2); ctx.fill();
+  // Body
+  ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.ellipse(cx,cy+28,26,30,0,0,Math.PI*2); ctx.fill();
+  // Wings
+  ctx.fillStyle='#fbbf24';
+  ctx.beginPath(); ctx.ellipse(cx-32,cy+22,12,20,0.3,0,Math.PI*2); ctx.fill();
+  options = { passive: false };
+  ctx.beginPath(); ctx.ellipse(cx+32,cy+22,12,20,-0.3,0,Math.PI*2); ctx.fill();
+  // Head
+  ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(cx,cy-16,32,0,Math.PI*2); ctx.fill();
+  // Tuft
+  ctx.fillStyle='#fbbf24';
+  ctx.beginPath(); ctx.ellipse(cx,cy-50,6,12,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx-8,cy-47,5,9,-0.4,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+8,cy-47,5,9,0.4,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-12,cy-18,5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+12,cy-18,5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-10,cy-20,2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+14,cy-20,2,0,Math.PI*2); ctx.fill();
+  // Beak
+  ctx.fillStyle='#f97316';
+  ctx.beginPath(); ctx.moveTo(cx-7,cy-10); ctx.lineTo(cx+7,cy-10); ctx.lineTo(cx,cy-3); ctx.closePath(); ctx.fill();
+  // Cheeks
+  ctx.fillStyle='rgba(253,186,116,0.5)';
+  ctx.beginPath(); ctx.ellipse(cx-20,cy-12,9,6,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+20,cy-12,9,6,0,0,Math.PI*2); ctx.fill();
+}
+
+function drawBabyBear(ctx, cx, cy) {
+  ctx.fillStyle='rgba(0,0,0,0.06)'; ctx.beginPath(); ctx.ellipse(cx,cy+58,32,5,0,0,Math.PI*2); ctx.fill();
+  // Body
+  ctx.fillStyle='#a8a29e'; ctx.beginPath(); ctx.ellipse(cx,cy+28,30,34,0,0,Math.PI*2); ctx.fill();
+  // Tummy
+  ctx.fillStyle='#d6d3d1'; ctx.beginPath(); ctx.ellipse(cx,cy+30,16,20,0,0,Math.PI*2); ctx.fill();
+  // Arms
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.ellipse(cx-36,cy+18,12,20,0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+36,cy+18,12,20,-0.3,0,Math.PI*2); ctx.fill();
+  // Ears
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.arc(cx-24,cy-46,14,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+24,cy-46,14,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#d6d3d1';
+  ctx.beginPath(); ctx.arc(cx-24,cy-46,8,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+24,cy-46,8,0,Math.PI*2); ctx.fill();
+  // Head
+  ctx.fillStyle='#a8a29e'; ctx.beginPath(); ctx.arc(cx,cy-14,38,0,Math.PI*2); ctx.fill();
+  // Muzzle
+  ctx.fillStyle='#d6d3d1'; ctx.beginPath(); ctx.ellipse(cx,cy+4,18,13,0,0,Math.PI*2); ctx.fill();
+  // Nose
+  ctx.fillStyle='#374151'; ctx.beginPath(); ctx.ellipse(cx,cy-5,5,4,0,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-13,cy-20,5.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+13,cy-20,5.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-11,cy-22,2.2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+15,cy-22,2.2,0,Math.PI*2); ctx.fill();
+  // Smile
+  ctx.strokeStyle='#374151'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy+3,7,0.2,Math.PI-0.2); ctx.stroke();
+}
+
+function drawFullChar(ctx, cx, cy) {
+  if (state.char==='ko') drawFullFox(ctx,cx,cy);
+  else if (state.char==='muni') drawFullChick(ctx,cx,cy);
+  else drawFullBear(ctx,cx,cy);
+}
+
+function drawFullFox(ctx, cx, cy) {
+  ctx.fillStyle='rgba(0,0,0,0.05)'; ctx.beginPath(); ctx.ellipse(cx,cy+72,42,7,0,0,Math.PI*2); ctx.fill();
+  // Tail
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.ellipse(cx+52,cy+48,18,30,-0.6,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff7ed';
+  ctx.beginPath(); ctx.ellipse(cx+54,cy+58,10,14,-0.5,0,Math.PI*2); ctx.fill();
+  // Legs
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.roundRect(cx-18,cy+36,14,36,[0,0,7,7]); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(cx+4,cy+36,14,36,[0,0,7,7]); ctx.fill();
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.ellipse(cx-11,cy+74,10,6,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+11,cy+74,10,6,0,0,Math.PI*2); ctx.fill();
+  // Body
+  ctx.fillStyle='#fb923c'; ctx.beginPath(); ctx.roundRect(cx-34,cy-2,68,56,22); ctx.fill();
+  // Chest patch
+  ctx.fillStyle='#fff7ed'; ctx.beginPath(); ctx.ellipse(cx,cy+22,20,24,0,0,Math.PI*2); ctx.fill();
+  // Arms
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.ellipse(cx-42,cy+18,14,22,0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+42,cy+18,14,22,-0.3,0,Math.PI*2); ctx.fill();
+  // Ears
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath(); ctx.moveTo(cx-28,cy-52); ctx.lineTo(cx-46,cy-86); ctx.lineTo(cx-10,cy-56); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+28,cy-52); ctx.lineTo(cx+46,cy-86); ctx.lineTo(cx+10,cy-56); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#fecdd3';
+  ctx.beginPath(); ctx.moveTo(cx-27,cy-54); ctx.lineTo(cx-40,cy-80); ctx.lineTo(cx-12,cy-58); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx+27,cy-54); ctx.lineTo(cx+40,cy-80); ctx.lineTo(cx+12,cy-58); ctx.closePath(); ctx.fill();
+  // Head
+  ctx.fillStyle='#fb923c'; ctx.beginPath(); ctx.arc(cx,cy-30,42,0,Math.PI*2); ctx.fill();
+  // Muzzle
+  ctx.fillStyle='#fff7ed'; ctx.beginPath(); ctx.ellipse(cx,cy-12,20,15,0,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-14,cy-34,7,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+14,cy-34,7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-11,cy-37,2.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+17,cy-37,2.5,0,Math.PI*2); ctx.fill();
+  // Nose
+  ctx.fillStyle='#374151'; ctx.beginPath(); ctx.arc(cx,cy-18,4,0,Math.PI*2); ctx.fill();
+  // Smile
+  ctx.strokeStyle='#374151'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy-10,8,0.2,Math.PI-0.2); ctx.stroke();
+  // Cheeks
+  ctx.fillStyle='rgba(251,146,60,0.35)';
+  ctx.beginPath(); ctx.ellipse(cx-26,cy-26,12,8,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+26,cy-26,12,8,0,0,Math.PI*2); ctx.fill();
+  // Star
+  ctx.fillStyle='#fbbf24'; drawStar(ctx,cx,cy-82,5,12,6);
+}
+
+function drawFullChick(ctx, cx, cy) {
+  ctx.fillStyle='rgba(0,0,0,0.05)'; ctx.beginPath(); ctx.ellipse(cx,cy+72,38,7,0,0,Math.PI*2); ctx.fill();
+  // Feet
+  ctx.strokeStyle='#f97316'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx-10,cy+66); ctx.lineTo(cx-10,cy+74); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-10,cy+74); ctx.lineTo(cx-20,cy+78); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-10,cy+74); ctx.lineTo(cx-8,cy+79); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-10,cy+74); ctx.lineTo(cx,cy+78); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+10,cy+66); ctx.lineTo(cx+10,cy+74); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+10,cy+74); ctx.lineTo(cx+20,cy+78); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+10,cy+74); ctx.lineTo(cx+8,cy+79); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+10,cy+74); ctx.lineTo(cx,cy+78); ctx.stroke();
+  // Body
+  ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.ellipse(cx,cy+26,32,38,0,0,Math.PI*2); ctx.fill();
+  // Wings
+  ctx.fillStyle='#fbbf24';
+  ctx.beginPath(); ctx.ellipse(cx-42,cy+20,16,28,0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+42,cy+20,16,28,-0.3,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fde68a';
+  ctx.beginPath(); ctx.ellipse(cx-40,cy+22,10,20,0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+40,cy+22,10,20,-0.3,0,Math.PI*2); ctx.fill();
+  // Neck
+  ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.ellipse(cx,cy-8,22,18,0,0,Math.PI*2); ctx.fill();
+  // Head
+  ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(cx,cy-32,38,0,Math.PI*2); ctx.fill();
+  // Tuft
+  ctx.fillStyle='#fbbf24';
+  ctx.beginPath(); ctx.ellipse(cx,cy-72,8,15,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx-10,cy-68,6,11,-0.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+10,cy-68,6,11,0.5,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-14,cy-34,7,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+14,cy-34,7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-11,cy-37,2.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+17,cy-37,2.5,0,Math.PI*2); ctx.fill();
+  // Beak
+  ctx.fillStyle='#f97316';
+  ctx.beginPath(); ctx.moveTo(cx-10,cy-24); ctx.lineTo(cx+10,cy-24); ctx.lineTo(cx,cy-14); ctx.closePath(); ctx.fill();
+  // Cheeks
+  ctx.fillStyle='rgba(253,186,116,0.5)';
+  ctx.beginPath(); ctx.ellipse(cx-24,cy-26,11,7,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+24,cy-26,11,7,0,0,Math.PI*2); ctx.fill();
+  // Star
+  ctx.fillStyle='#fbbf24'; drawStar(ctx,cx,cy-82,5,12,6);
+}
+
+function drawFullBear(ctx, cx, cy) {
+  ctx.fillStyle='rgba(0,0,0,0.05)'; ctx.beginPath(); ctx.ellipse(cx,cy+72,44,7,0,0,Math.PI*2); ctx.fill();
+  // Legs
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.roundRect(cx-20,cy+36,16,36,[0,0,8,8]); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(cx+4,cy+36,16,36,[0,0,8,8]); ctx.fill();
+  // Paws
+  ctx.fillStyle='#d6d3d1';
+  ctx.beginPath(); ctx.ellipse(cx-12,cy+74,11,7,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+12,cy+74,11,7,0,0,Math.PI*2); ctx.fill();
+  // Body
+  ctx.fillStyle='#a8a29e'; ctx.beginPath(); ctx.roundRect(cx-36,cy-2,72,58,24); ctx.fill();
+  // Tummy
+  ctx.fillStyle='#d6d3d1'; ctx.beginPath(); ctx.ellipse(cx,cy+24,22,28,0,0,Math.PI*2); ctx.fill();
+  // Arms
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.ellipse(cx-44,cy+18,15,24,0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+44,cy+18,15,24,-0.3,0,Math.PI*2); ctx.fill();
+  // Ears
+  ctx.fillStyle='#a8a29e';
+  ctx.beginPath(); ctx.arc(cx-26,cy-62,18,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+26,cy-62,18,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#d6d3d1';
+  ctx.beginPath(); ctx.arc(cx-26,cy-62,11,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+26,cy-62,11,0,Math.PI*2); ctx.fill();
+  // Head
+  ctx.fillStyle='#a8a29e'; ctx.beginPath(); ctx.arc(cx,cy-30,44,0,Math.PI*2); ctx.fill();
+  // Muzzle
+  ctx.fillStyle='#d6d3d1'; ctx.beginPath(); ctx.ellipse(cx,cy-10,22,16,0,0,Math.PI*2); ctx.fill();
+  // Nose
+  ctx.fillStyle='#374151'; ctx.beginPath(); ctx.ellipse(cx,cy-20,6,5,0,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath(); ctx.arc(cx-15,cy-36,7,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+15,cy-36,7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.arc(cx-12,cy-39,2.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+18,cy-39,2.5,0,Math.PI*2); ctx.fill();
+  // Smile
+  ctx.strokeStyle='#374151'; ctx.lineWidth=3.5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy-8,10,0.2,Math.PI-0.2); ctx.stroke();
+  // Cheeks
+  ctx.fillStyle='rgba(168,162,158,0.4)';
+  ctx.beginPath(); ctx.ellipse(cx-28,cy-28,13,9,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+28,cy-28,13,9,0,0,Math.PI*2); ctx.fill();
+  // Honey pot detail
+  ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.roundRect(cx-10,cy+6,20,20,5); ctx.fill();
+  ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.roundRect(cx-12,cy+4,24,6,3); ctx.fill();
+  ctx.fillStyle='#92400e'; ctx.font='bold 9px sans-serif'; ctx.textAlign='center'; ctx.fillText('꿀',cx,cy+20);
+  // Star
+  ctx.fillStyle='#fbbf24'; drawStar(ctx,cx,cy-86,5,12,6);
+}
+
+function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+  let rot = Math.PI/2*3, step = Math.PI/spikes;
+  ctx.beginPath(); ctx.moveTo(cx, cy-outerR);
+  for (let i=0;i<spikes;i++){
+    ctx.lineTo(cx+Math.cos(rot)*outerR, cy+Math.sin(rot)*outerR); rot+=step;
+    ctx.lineTo(cx+Math.cos(rot)*innerR, cy+Math.sin(rot)*innerR); rot+=step;
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+// ====== SELECT ======
+let selectedChar = null;
+function selectChar(char) {
+  selectedChar = char;
+  document.querySelectorAll('.char-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector('.char-card.'+char).classList.add('selected');
 }
 
 function startGame() {
-  const inputName = document.getElementById('nameInput').value.trim();
-  if (!selectedChar) return alert('함께 성장할 CCC 캐릭터 친구를 선택해주세요! 🥰');
-  if (!inputName) return alert('캐릭터의 멋진 이름을 지어주세요! ✏️');
+  if (!selectedChar) { showToast('캐릭터를 먼저 선택해주세요! 😊'); return; }
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) { showToast('이름을 입력해주세요! ✏️'); return; }
   
-  state = { char: selectedChar, name: inputName, exp: 0, stage: 0, decor: [], bg: '#f8fafc' };
-  saveGame();
-  showScreen('screen2');
+  // 기존 경험치 및 방 꾸미기 배치 유지
+  const currentExp = (state && state.exp) || 0;
+  const currentStage = (state && state.stage) || 0;
+  const currentDecorations = (state && state.decorations) || [];
+  const currentWallpaper = (state && state.wallpaper) || 'default';
+  const currentStickers = (state && state.stickers) || [];
+
+  state = { 
+    char: selectedChar, 
+    name: name, 
+    exp: currentExp, 
+    stage: currentStage, 
+    stickers: currentStickers, 
+    decorations: currentDecorations, 
+    wallpaper: currentWallpaper 
+  };
+  saveState(); showScreen2();
+}
+
+function showScreen2() {
+  document.getElementById('screen1').classList.remove('active');
+  document.getElementById('screen2').classList.add('active');
   updateUI();
+}
+
+function showScreen1() {
+  document.getElementById('screen2').classList.remove('active');
+  document.getElementById('screen1').classList.add('active');
+  
+  if (state && state.char && state.name) {
+    selectedChar = state.char;
+    document.querySelectorAll('.char-card').forEach(c => {
+      c.classList.remove('selected');
+      if (c.classList.contains(state.char)) {
+        c.classList.add('selected');
+      }
+    });
+    document.getElementById('nameInput').value = state.name;
+  } else {
+    selectedChar = null;
+    document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('nameInput').value = '';
+  }
+}
+
+function goBackToSelect() {
+  saveState();
+  showScreen1();
 }
 
 function updateUI() {
-  // 현재 신앙 성장 단계 계산
-  let currentStageIdx = 0;
-  for (let i = STAGES.length - 1; i >= 0; i--) {
-    if (state.exp >= STAGES[i].min) { currentStageIdx = i; break; }
+  const stage = STAGES[state.stage];
+  
+  // Set stage classes
+  document.getElementById('stageCard').className='stage-card '+state.char;
+  
+  // Apply Wallpaper background style
+  const sc = document.getElementById('stageCard');
+  sc.style.background = WALLPAPERS[state.wallpaper] || WALLPAPERS.default;
+
+  document.getElementById('displayName').textContent=state.name;
+  document.getElementById('stageBadge').textContent=stage.emoji+' '+stage.name;
+  
+  updateEXPBar();
+  drawCharacter();
+  renderDecorations(); // Render drag-and-drop decor items
+}
+
+function updateEXPBar() {
+  const stage = STAGES[state.stage];
+  const next = STAGES[state.stage + 1];
+  let pct = state.stage === 0 ? Math.min(100, (state.exp / 50) * 100) : Math.min(100, ((state.exp - stage.min) / (stage.max - stage.min)) * 100);
+  
+  // Set vertical EXP fill height
+  const heightVal = state.stage === 6 ? 100 : pct;
+  document.getElementById('verticalExpFill').style.height = heightVal + '%';
+  document.getElementById('verticalExpNum').textContent = state.exp;
+
+  // Add tooltip information for vertical container
+  const rem = (next ? next.min : stage.max) - state.exp;
+  const tooltipText = state.stage === 6 ? '최고 단계 달성! 🎉' : `다음 단계까지 ${Math.max(0, rem)} EXP 남음`;
+  document.getElementById('expBarContainer').title = `${state.exp} EXP / ${tooltipText}`;
+}
+
+function gainEXP(amount, label, btn) {
+  state.exp+=amount; const oldStage=state.stage;
+  for (let i=STAGES.length-1;i>=0;i--) { if(state.exp>=STAGES[i].min){state.stage=i;break;} }
+  saveState(); updateEXPBar(); drawCharacter();
+  const rect=btn.getBoundingClientRect();
+  showExpFloat('+'+amount+' EXP', rect.left+rect.width/2, rect.top);
+  btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+  showToast(label);
+  if (state.stage>oldStage) {
+    document.getElementById('stageBadge').textContent=STAGES[state.stage].emoji+' '+STAGES[state.stage].name;
+    setTimeout(()=>{ showEvoModal(STAGES[state.stage]); launchConfetti(); }, 300);
   }
-  state.stage = currentStageIdx;
-  saveGame();
+}
 
-  const currentStage = STAGES[state.stage];
-  document.getElementById('displayName').textContent = state.name;
-  document.getElementById('stageBadge').textContent = currentStage.emoji + ' ' + currentStage.name;
-  document.getElementById('textExp').textContent = state.exp + ' EXP';
+function showExpFloat(text, x, y) {
+  const el=document.createElement('div'); el.className='exp-float'; el.textContent=text;
+  el.style.left=x+'px'; el.style.top=y+'px'; el.style.transform='translateX(-50%)';
+  document.body.appendChild(el); setTimeout(()=>el.remove(),1500);
+}
 
-  // 4번 요구사항: 엄청 길어진 세로형 경험치 바의 게이지를 계산 및 애니메이션 적용
-  let pct = 0;
-  if (state.stage === STAGES.length - 1) {
-    pct = 100;
-    document.getElementById('textNextRem').textContent = '최고 레벨 달성! 🎉';
+// ====== PRAYER MODAL ======
+function openPrayerModal() {
+  const list=document.getElementById('memberList');
+  list.innerHTML='';
+  const myExp = state.exp;
+  const needsPrayer = SQUAD_MEMBERS
+    .filter(m => m.exp < myExp || m.exp < 100)
+    .sort((a,b)=>a.exp-b.exp);
+  if (needsPrayer.length===0) {
+    document.getElementById('prayerSub').textContent='우리 순 모두 잘 성장하고 있어요! 🎉';
+    list.innerHTML='<div style="text-align:center;padding:20px;color:#94a3b8;font-size:13px;">모든 지체가 열심히 성장 중이에요 💪</div>';
   } else {
-    const range = currentStage.max - currentStage.min;
-    const currentProgress = state.exp - currentStage.min;
-    pct = Math.floor((currentProgress / range) * 100);
-    const rem = currentStage.max - state.exp + 1;
-    document.getElementById('textNextRem').textContent = rem + ' EXP';
+    document.getElementById('prayerSub').textContent='성장이 필요한 지체에게 응원을 보내요 ('+(needsPrayer.length)+'명)';
+    needsPrayer.forEach(m => {
+      const pct=Math.min(100,(m.exp/700)*100);
+      const charEmoji = m.char==='ko'?'🦊':m.char==='muni'?'🐣':'🐻';
+      const el=document.createElement('div');
+      el.className='member-item';
+      el.innerHTML=`
+        <div class="member-avatar" style="background:${m.char==='ko'?'#fed7aa':m.char==='muni'?'#fef9c3':'#e7e5e4'}">
+          <span style="font-size:24px">${charEmoji}</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">${m.name}</div>
+          <div class="member-exp">EXP ${m.exp} · ${getStageForExp(m.exp).name} 단계</div>
+          <div class="member-exp-bar"><div class="member-exp-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div style="font-size:12px;color:#7c3aed;font-weight:700;">찌르기</div>
+      `;
+      el.onclick=()=>sendPrayerTo(m.name);
+      list.appendChild(el);
+    });
   }
-  
-  document.getElementById('vExpFill').style.height = pct + '%';
-  document.getElementById('vExpPct').textContent = pct + '%';
-
-  // 방 전용 메인 캔버스 그리기 및 인테리어 레이아웃 정리
-  drawMainCharacter();
-  applyInterior();
+  document.getElementById('prayerModal').classList.add('show');
 }
 
-// 1번 요구사항: 이미지 싱크로율 100%를 위한 HTML Canvas 캐릭터 디자인 드로잉
-function drawMainCharacter() {
-  const canvas = document.getElementById('charCanvas');
-  if (state.char === 'ko') drawFox('charCanvas', 90, 95, 1.3);
-  else if (state.char === 'muni') drawChick('charCanvas', 90, 100, 1.3);
-  else if (state.char === 'tas') drawBear('charCanvas', 90, 95, 1.3);
+function getStageForExp(exp) {
+  for (let i=STAGES.length-1;i>=0;i--) { if(exp>=STAGES[i].min) return STAGES[i]; }
+  return STAGES[0];
 }
 
-// [여우 코 드로잉] 오렌지빛 귀, 넓적한 마름모꼴 귀여운 머리, 갈색 손발깃
-function drawFox(id, cx, cy, s) {
-  const canvas = document.getElementById(id); if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if(id==='charCanvas') ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
-  
-  // 몸체와 팔다리
-  ctx.fillStyle = '#fb923c';
-  ctx.beginPath(); ctx.ellipse(0, 24, 22, 20, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath(); ctx.ellipse(0, 24, 13, 13, 0, 0, Math.PI*2); ctx.fill();
-  
-  // 손발 (짙은 브라운 포인트컬러)
-  ctx.fillStyle = '#7c2d12';
-  ctx.beginPath(); ctx.arc(-20, 25, 4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(20, 25, 4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(-10, 42, 4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(10, 42, 4, 0, Math.PI*2); ctx.fill();
-
-  // 커다란 쫑긋 귀
-  ctx.fillStyle = '#fb923c';
-  ctx.beginPath(); ctx.moveTo(-28, -8); ctx.lineTo(-24, -38); ctx.lineTo(-6, -18); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(28, -8); ctx.lineTo(24, -38); ctx.lineTo(6, -18); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#fecdd3';
-  ctx.beginPath(); ctx.moveTo(-24, -10); ctx.lineTo(-22, -32); ctx.lineTo(-9, -16); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(24, -10); ctx.lineTo(22, -32); ctx.lineTo(9, -16); ctx.closePath(); ctx.fill();
-
-  // 얼굴형태 (하단 볼 부분이 볼록하고 넓은 타원형)
-  ctx.fillStyle = '#fb923c';
-  ctx.beginPath(); ctx.ellipse(0, -2, 30, 24, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath(); ctx.ellipse(0, 6, 22, 14, 0, 0, Math.PI*2); ctx.fill();
-
-  // 조그만 까만 눈, 코, 미소구조
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath(); ctx.arc(-11, -2, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(11, -2, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, 5, 2, 0, Math.PI*2); ctx.fill();
-  
-  ctx.restore();
+function sendPrayerTo(name) {
+  closePrayerModal();
+  for (let i=0;i<8;i++) setTimeout(()=>spawnHeart(),i*80);
+  showToast('🙏 '+name+'님에게 기도를 보냈어요!');
+  state.exp+=5; saveState(); updateEXPBar(); drawCharacter();
+  showExpFloat('+5 EXP', window.innerWidth/2, window.innerHeight/2);
 }
 
-// [병아리 뮤니 드로잉] 둥글고 노랗고 말랑한 찐빵 핏, 머리 위 작은 노란 안테나 깃털
-function drawChick(id, cx, cy, s) {
-  const canvas = document.getElementById(id); if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if(id==='charCanvas') ctx.clearRect(0,0,canvas.width,canvas.height);
+function closePrayerModal() { document.getElementById('prayerModal').classList.remove('show'); }
 
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
-
-  // 대형 일체형 몸뚱이 몸통
-  ctx.fillStyle = '#fef08a';
-  ctx.beginPath(); ctx.ellipse(0, 10, 26, 26, 0, 0, Math.PI*2); ctx.fill();
-  
-  // 머리 위 꽁지깃털
-  ctx.fillStyle = '#eab308';
-  ctx.beginPath(); ctx.ellipse(0, -18, 4, 8, 0, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(-3, -17, 3, 6, -0.4, 0, Math.PI*2); ctx.fill();
-
-  // 짧고 소중한 다리날개
-  ctx.fillStyle = '#eab308';
-  ctx.beginPath(); ctx.ellipse(-25, 12, 4, 8, 0.4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(25, 12, 4, 8, -0.4, 0, Math.PI*2); ctx.fill();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = '#f97316';
-  ctx.beginPath(); ctx.moveTo(-8, 35); ctx.lineTo(-8, 42); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(8, 35); ctx.lineTo(8, 42); ctx.stroke();
-
-  // 점처럼 귀여운 눈과 오렌지색 주둥이 부리
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath(); ctx.arc(-10, 4, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(10, 4, 2.5, 0, Math.PI*2); ctx.fill();
-  
-  ctx.fillStyle = '#f97316';
-  ctx.beginPath(); ctx.moveTo(-4, 10); ctx.lineTo(4, 10); ctx.lineTo(0, 15); ctx.closePath(); ctx.fill();
-
-  // 아기자기한 볼터치
-  ctx.fillStyle = 'rgba(239,68,68,0.25)';
-  ctx.beginPath(); ctx.arc(-18, 10, 5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(18, 10, 5, 0, Math.PI*2); ctx.fill();
-
-  ctx.restore();
+function spawnHeart() {
+  const el=document.createElement('div'); el.className='heart-particle';
+  el.textContent=['❤️','💕','🩷','💗','💖'][Math.floor(Math.random()*5)];
+  el.style.left=(20+Math.random()*60)+'vw'; el.style.top=(30+Math.random()*40)+'vh';
+  document.body.appendChild(el); setTimeout(()=>el.remove(),1800);
 }
 
-// [곰 타스 드로잉] 둥글고 큰 회갈색 덩치, 하얗고 둥근 배때지, 위로 솟은 반원 귀와 미소
-function drawBear(id, cx, cy, s) {
-  const canvas = document.getElementById(id); if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if(id==='charCanvas') ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
-
-  // 귀여운 동그란 귀 두개
-  ctx.fillStyle = '#a8a29e';
-  ctx.beginPath(); ctx.arc(-22, -18, 9, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(22, -18, 9, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#f5f5f4';
-  ctx.beginPath(); ctx.arc(-22, -18, 5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(22, -18, 5, 0, Math.PI*2); ctx.fill();
-
-  // 거대하고 듬직한 몸체
-  ctx.fillStyle = '#a8a29e';
-  ctx.beginPath(); ctx.ellipse(0, 12, 28, 30, 0, 0, Math.PI*2); ctx.fill();
-  
-  // 시그니처 흰색 원형 배 부분
-  ctx.fillStyle = '#f5f5f4';
-  ctx.beginPath(); ctx.ellipse(0, 18, 18, 18, 0, 0, Math.PI*2); ctx.fill();
-
-  // 팔 다리 표현
-  ctx.fillStyle = '#78716c';
-  ctx.beginPath(); ctx.ellipse(-26, 15, 6, 12, 0.2, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(26, 15, 6, 12, -0.2, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(-12, 40, 8, 6, 0, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(12, 40, 8, 6, 0, 0, Math.PI*2); ctx.fill();
-
-  // 얼굴형과 부드러운 하얀 입주변 무즐
-  ctx.fillStyle = '#a8a29e';
-  ctx.beginPath(); ctx.ellipse(0, -6, 28, 22, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#f5f5f4';
-  ctx.beginPath(); ctx.ellipse(0, -1, 10, 7, 0, 0, Math.PI*2); ctx.fill();
-
-  // 눈코입 레이아웃
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath(); ctx.arc(-11, -6, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(11, -6, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, -3, 2, 0, Math.PI*2); ctx.fill();
-  
-  // 행복한 입모양선
-  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(0, -1, 4, 0.2, Math.PI - 0.2); ctx.stroke();
-
-  ctx.restore();
+// ====== ESCAPE GAME ======
+function startEscapeGame() {
+  const shuffled=[...ESCAPE_QUESTIONS].sort(()=>Math.random()-0.5).slice(0,5);
+  escapeState = { active:true, questions:shuffled, current:0, correct:0, timer:null, timeLeft:60 };
+  document.getElementById('escapeModal').style.display='flex';
+  renderEscapeQuestion();
+  startEscapeTimer();
 }
 
-// 3번 요구사항: 스케줄 및 종류별 가구 상점 인테리어 탭 조작 시스템
-function toggleShop() {
-  const shop = document.getElementById('stickerShop');
-  shop.classList.toggle('open');
-  if (shop.classList.contains('open')) renderShopItems();
+function startEscapeTimer() {
+  escapeState.timer = setInterval(()=>{
+    escapeState.timeLeft--;
+    document.getElementById('escapeTimer').textContent='⏱ '+escapeState.timeLeft+'초';
+    if (escapeState.timeLeft<=10) document.getElementById('escapeTimer').style.color='#ef4444';
+    if (escapeState.timeLeft<=0) endEscapeGame(false);
+  },1000);
 }
 
-function changeTab(tabName, btn) {
-  document.querySelectorAll('.shop-tab').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.shop-pane').forEach(p => p.classList.remove('active'));
+function renderEscapeQuestion() {
+  const q=escapeState.questions[escapeState.current];
+  const total=escapeState.questions.length;
+  const prog=document.getElementById('escapeProgress');
+  prog.innerHTML='';
+  for(let i=0;i<total;i++){
+    const dot=document.createElement('div');
+    dot.style.cssText=`width:${100/total-2}%;height:6px;border-radius:99px;background:${i<escapeState.current?'#7c3aed':i===escapeState.current?'#a78bfa':'#e2e8f0'}`;
+    prog.appendChild(dot);
+  }
+  document.getElementById('escapeQuestion').textContent=(escapeState.current+1)+'/'+total+' ❓ '+q.q;
+  document.getElementById('escapeFeedback').textContent='';
+  const opts=document.getElementById('escapeOptions');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.style.cssText='width:100%;padding:12px 16px;border-radius:14px;border:2px solid #e2e8f0;background:white;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;transition:all 0.2s;color:#1e293b;outline:none;';
+    btn.textContent=(i===0?'①':i===1?'②':i===2?'③':'④')+' '+opt;
+    btn.onmouseenter=()=>{ btn.style.borderColor='#a78bfa'; btn.style.background='#f5f3ff'; };
+    btn.onmouseleave=()=>{ btn.style.borderColor='#e2e8f0'; btn.style.background='white'; };
+    btn.onclick=()=>checkEscapeAnswer(i,btn,q);
+    opts.appendChild(btn);
+  });
+}
+
+function checkEscapeAnswer(idx, btn, q) {
+  const btns=document.getElementById('escapeOptions').querySelectorAll('button');
+  btns.forEach(b=>b.style.pointerEvents='none');
+  const fb=document.getElementById('escapeFeedback');
+  if(idx===q.ans){
+    btn.style.background='#dcfce7'; btn.style.borderColor='#16a34a'; btn.style.color='#166534';
+    fb.style.color='#16a34a'; fb.textContent='✅ 정답! '+q.verse;
+    escapeState.correct++;
+  } else {
+    btn.style.background='#fee2e2'; btn.style.borderColor='#ef4444'; btn.style.color='#991b1b';
+    btns[q.ans].style.background='#dcfce7'; btns[q.ans].style.borderColor='#16a34a'; btns[q.ans].style.color='#166534';
+    fb.style.color='#ef4444'; fb.textContent='❌ 아쉬워요. 정답: '+q.opts[q.ans]+' ('+q.verse+')';
+  }
+  setTimeout(()=>{
+    escapeState.current++;
+    if(escapeState.current>=escapeState.questions.length) endEscapeGame(true);
+    else renderEscapeQuestion();
+  },1200);
+}
+
+function endEscapeGame(completed) {
+  clearInterval(escapeState.timer);
+  document.getElementById('escapeModal').style.display='none';
+  escapeState.active=false;
+  const c=escapeState.correct, total=escapeState.questions.length;
+  let expGain=0, msg='';
+  if(!completed){ msg='⏰ 시간 초과! 다음엔 빨리 풀어봐요!'; expGain=c*3; }
+  else if(c===total){ expGain=25; msg='🏆 완벽! 방탈출 성공! +25 EXP'; }
+  else if(c>=3){ expGain=15; msg='🎉 방탈출 성공! '+c+'/'+total+' 정답! +15 EXP'; }
+  else { expGain=5; msg='📖 '+c+'/'+total+' 정답. 다시 도전해봐요! +5 EXP'; }
+  if(expGain>0){
+    const oldStage=state.stage;
+    state.exp+=expGain; saveState(); updateEXPBar(); drawCharacter();
+    showExpFloat('+'+expGain+' EXP', window.innerWidth/2, window.innerHeight/2);
+    if(state.stage>oldStage){ setTimeout(()=>{ showEvoModal(STAGES[state.stage]); launchConfetti(); },300); }
+  }
+  showToast(msg);
+  if(c===total && completed) launchConfetti();
+}
+
+// ====== PLAY MENU MODAL ======
+function openPlayMenuModal() {
+  document.getElementById('playMenuModal').style.display = 'flex';
+}
+
+function closePlayMenuModal() {
+  document.getElementById('playMenuModal').style.display = 'none';
+}
+
+function selectPlayOption(opt) {
+  closePlayMenuModal();
+  if (opt === 'escape') {
+    startEscapeGame();
+  } else if (opt === 'balance') {
+    openBalanceGameModal();
+  }
+}
+
+// ====== BALANCE GAME MODAL ======
+function openBalanceGameModal() {
+  loadBalanceState();
+  document.getElementById('balanceGameModal').style.display = 'flex';
+  renderBalanceTopic();
+}
+
+function closeBalanceGameModal() {
+  document.getElementById('balanceGameModal').style.display = 'none';
+}
+
+function renderBalanceTopic() {
+  const topic = BALANCE_TOPICS[balanceState.currentIdx];
+  document.getElementById('balanceTopicNum').textContent = `주제 #${topic.id}`;
+  document.getElementById('balanceQuestionText').textContent = topic.question;
+  document.getElementById('textOptionA').textContent = topic.optA;
+  document.getElementById('textOptionB').textContent = topic.optB;
   
-  btn.classList.add('active');
-  document.getElementById('pane-' + tabName).classList.add('active');
+  const userVote = balanceState.votes[topic.id];
+  let totalVotes = topic.votesA + topic.votesB;
+  if (userVote) {
+    totalVotes += 1;
+  }
+  document.getElementById('balanceTotalVotes').textContent = `참여 ${totalVotes}명`;
+
+  const fillA = document.getElementById('fillA');
+  const fillB = document.getElementById('fillB');
+  const percentA = document.getElementById('percentA');
+  const percentB = document.getElementById('percentB');
+  const votedBadge = document.getElementById('votedBadge');
+  const btnA = document.getElementById('btnOptionA');
+  const btnB = document.getElementById('btnOptionB');
+
+  if (userVote) {
+    let userVotesA = topic.votesA + (userVote === 'A' ? 1 : 0);
+    let userVotesB = topic.votesB + (userVote === 'B' ? 1 : 0);
+    let userTotal = userVotesA + userVotesB;
+    
+    let pctA = Math.round((userVotesA / userTotal) * 100);
+    let pctB = 100 - pctA;
+
+    fillA.style.width = pctA + '%';
+    fillB.style.width = pctB + '%';
+    percentA.textContent = pctA + '%';
+    percentB.textContent = pctB + '%';
+
+    percentA.style.display = 'inline';
+    percentB.style.display = 'inline';
+    votedBadge.style.display = 'block';
+    
+    if (userVote === 'A') {
+      btnA.style.borderColor = '#0284c7';
+      btnB.style.borderColor = '#fecdd3';
+    } else {
+      btnA.style.borderColor = '#bae6fd';
+      btnB.style.borderColor = '#be123c';
+    }
+    btnA.style.cursor = 'default';
+    btnB.style.cursor = 'default';
+  } else {
+    fillA.style.width = '0%';
+    fillB.style.width = '0%';
+    percentA.style.display = 'none';
+    percentB.style.display = 'none';
+    votedBadge.style.display = 'none';
+
+    btnA.style.borderColor = '#bae6fd';
+    btnB.style.borderColor = '#fecdd3';
+    btnA.style.cursor = 'pointer';
+    btnB.style.cursor = 'pointer';
+  }
+
+  renderBalanceComments();
 }
 
-function renderShopItems() {
-  const categories = ['furniture', 'poster', 'wallpaper'];
-  categories.forEach(cat => {
-    const pane = document.getElementById('pane-' + cat);
-    pane.innerHTML = '';
-    SHOP_ITEMS[cat].forEach(item => {
-      const div = document.createElement('div');
-      const isLocked = state.stage < item.stage;
-      div.className = 'shop-item' + (isLocked ? ' locked' : '');
-      div.textContent = item.item;
-      div.title = `${item.name} (${STAGES[item.stage].name} 해금)`;
-      
-      if (!isLocked) {
-        div.onclick = () => buyOrEquipDecor(cat, item);
+function voteBalance(choice) {
+  const topic = BALANCE_TOPICS[balanceState.currentIdx];
+  if (balanceState.votes[topic.id]) return; // already voted
+
+  balanceState.votes[topic.id] = choice;
+  saveBalanceState();
+  
+  const oldStage = state.stage;
+  state.exp += 10;
+  saveState();
+  updateEXPBar();
+  drawCharacter();
+  
+  const btn = choice === 'A' ? document.getElementById('btnOptionA') : document.getElementById('btnOptionB');
+  const rect = btn.getBoundingClientRect();
+  showExpFloat('+10 EXP', rect.left + rect.width/2, rect.top);
+  
+  showToast('⚖️ 투표 완료! 성장 경험치 +10 EXP');
+  if (state.stage > oldStage) {
+    document.getElementById('stageBadge').textContent = STAGES[state.stage].emoji + ' ' + STAGES[state.stage].name;
+    setTimeout(() => { showEvoModal(STAGES[state.stage]); launchConfetti(); }, 300);
+  }
+
+  renderBalanceTopic();
+}
+
+function prevBalanceTopic() {
+  if (balanceState.currentIdx > 0) {
+    balanceState.currentIdx--;
+    saveBalanceState();
+    renderBalanceTopic();
+  } else {
+    showToast('첫 번째 고민 주제입니다. 💡');
+  }
+}
+
+function nextBalanceTopic() {
+  if (balanceState.currentIdx < BALANCE_TOPICS.length - 1) {
+    balanceState.currentIdx++;
+    saveBalanceState();
+    renderBalanceTopic();
+  } else {
+    showToast('마지막 고민 주제입니다. 💡');
+  }
+}
+
+function generateRandomNickname() {
+  const p = NICK_PREFIXES[Math.floor(Math.random() * NICK_PREFIXES.length)];
+  const s = NICK_SUFFIXES[Math.floor(Math.random() * NICK_SUFFIXES.length)];
+  return `${p} ${s}`;
+}
+
+function addBalanceComment() {
+  const input = document.getElementById('balanceCommentInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const topicId = BALANCE_TOPICS[balanceState.currentIdx].id;
+  const newComment = {
+    nick: generateRandomNickname(),
+    text: text
+  };
+
+  if (!balanceState.customComments[topicId]) {
+    balanceState.customComments[topicId] = [];
+  }
+  balanceState.customComments[topicId].push(newComment);
+  saveBalanceState();
+
+  input.value = '';
+  renderBalanceComments();
+  
+  const oldStage = state.stage;
+  state.exp += 5;
+  saveState();
+  updateEXPBar();
+  drawCharacter();
+  showExpFloat('+5 EXP', window.innerWidth/2, window.innerHeight/2);
+  showToast('💬 익명 소통방에 댓글을 남겼어요! +5 EXP');
+  if (state.stage > oldStage) {
+    document.getElementById('stageBadge').textContent = STAGES[state.stage].emoji + ' ' + STAGES[state.stage].name;
+    setTimeout(() => { showEvoModal(STAGES[state.stage]); launchConfetti(); }, 300);
+  }
+}
+
+function renderBalanceComments() {
+  const topic = BALANCE_TOPICS[balanceState.currentIdx];
+  const list = document.getElementById('balanceCommentsList');
+  list.innerHTML = '';
+
+  const custom = balanceState.customComments[topic.id] || [];
+  const allComments = [...topic.defaultComments, ...custom];
+
+  allComments.forEach(c => {
+    const el = document.createElement('div');
+    el.style.cssText = 'background:#f1f5f9; border-radius:14px; padding:10px 14px; font-size:12px; line-height:1.5; text-align:left;';
+    
+    let nickColor = '#6d28d9';
+    if (c.nick.includes('순장')) nickColor = '#0369a1';
+    if (c.nick.includes('순원')) nickColor = '#b45309';
+    
+    el.innerHTML = `
+      <div style="font-weight:800; color:${nickColor}; margin-bottom:2px; font-size:11px;">${c.nick}</div>
+      <div style="color:#334155; word-break:break-all;">${c.text}</div>
+    `;
+    list.appendChild(el);
+  });
+  
+  list.scrollTop = list.scrollHeight;
+}
+
+// ====== SHOP TABS & INTERACTION ======
+let activeShopTab = 'stickers';
+function toggleStickerShop(){
+  stickerOpen=!stickerOpen;
+  document.getElementById('stickerShop').classList.toggle('open',stickerOpen);
+  if(stickerOpen) switchShopTab(activeShopTab);
+}
+
+function switchShopTab(tab) {
+  activeShopTab = tab;
+  document.querySelectorAll('.shop-tab-content').forEach(el => el.style.display = 'none');
+  document.getElementById('shopContent_' + tab).style.display = 'block';
+  
+  const tabs = ['stickers', 'furniture', 'wallpaper'];
+  tabs.forEach(t => {
+    const btn = document.getElementById('tabBtn_' + t);
+    if (t === tab) {
+      btn.style.color = '#7c3aed';
+      btn.style.borderBottom = '2px solid #7c3aed';
+    } else {
+      btn.style.color = '#64748b';
+      btn.style.borderBottom = 'none';
+    }
+  });
+
+  if (tab === 'stickers') renderStickerGrid();
+  else if (tab === 'furniture') renderFurnitureGrid();
+  else if (tab === 'wallpaper') renderWallpaperGrid();
+}
+
+function renderStickerGrid(){
+  const grid=document.getElementById('stickerGrid'); grid.innerHTML='';
+  STICKERS.forEach(s=>{
+    const div=document.createElement('div');
+    div.className='sticker-item'+(state.stage<s.unlockStage?' locked':'');
+    div.textContent=s.emoji;
+    if(state.stage>=s.unlockStage) div.onclick=()=>placeDecoration(s.emoji, 'sticker');
+    grid.appendChild(div);
+  });
+}
+
+function renderFurnitureGrid() {
+  const grid = document.getElementById('furnitureGrid');
+  grid.innerHTML = '';
+  FURNITURES.forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'sticker-item' + (state.stage < f.unlockStage ? ' locked' : '');
+    div.textContent = f.emoji;
+    div.title = f.name;
+    if (state.stage >= f.unlockStage) {
+      div.onclick = () => placeDecoration(f.emoji, 'furniture');
+    }
+    grid.appendChild(div);
+  });
+}
+
+function renderWallpaperGrid() {
+  const grid = document.getElementById('wallpaperGrid');
+  grid.innerHTML = '';
+  WALLPAPER_LIST.forEach(w => {
+    const div = document.createElement('div');
+    div.className = 'sticker-item' + (state.stage < w.unlockStage ? ' locked' : '');
+    div.textContent = w.emoji;
+    div.title = w.name;
+    if (state.stage >= w.unlockStage) {
+      div.onclick = () => selectWallpaper(w.key);
+      if (state.wallpaper === w.key) {
+        div.style.borderColor = '#7c3aed';
+        div.style.background = '#f5f3ff';
       }
-      pane.appendChild(div);
+    }
+    grid.appendChild(div);
+  });
+}
+
+function selectWallpaper(key) {
+  state.wallpaper = key;
+  saveState();
+  const sc = document.getElementById('stageCard');
+  sc.style.background = WALLPAPERS[key] || WALLPAPERS.default;
+  renderWallpaperGrid();
+  showToast('🎨 방의 벽지를 변경했습니다!');
+}
+
+function placeDecoration(emoji, type) {
+  const id = 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+  const newItem = {
+    id: id,
+    type: type,
+    emoji: emoji,
+    left: '45%',
+    top: '40%'
+  };
+  
+  if (!state.decorations) state.decorations = [];
+  state.decorations.push(newItem);
+  saveState();
+  renderDecorations();
+  showToast(`${emoji} 배치 완료! 드래그하여 배치하세요.`);
+}
+
+function renderDecorations() {
+  const layer = document.getElementById('stickerLayer');
+  layer.innerHTML = '';
+  
+  if (!state.decorations) state.decorations = [];
+
+  state.decorations.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'sticker';
+    el.textContent = item.emoji;
+    el.style.position = 'absolute';
+    el.style.left = item.left || '50%';
+    el.style.top = item.top || '50%';
+    el.style.fontSize = item.type === 'furniture' ? '32px' : '22px';
+    el.style.cursor = 'grab';
+    el.style.pointerEvents = 'auto'; // enable dragging
+    el.style.userSelect = 'none';
+    el.style.zIndex = item.type === 'furniture' ? '5' : '10'; // furniture behind stickers
+
+    // Drag-and-drop bindings
+    makeDraggable(el, item.id);
+
+    // Double click to remove
+    el.ondblclick = () => {
+      removeDecoration(item.id);
+    };
+
+    // Double tap support for mobile touch devices
+    let lastTap = 0;
+    el.addEventListener('touchstart', function(e) {
+      const currentTime = new Date().getTime();
+      const tapLength = currentTime - lastTap;
+      if (tapLength < 300 && tapLength > 0) {
+        removeDecoration(item.id);
+        e.preventDefault();
+      }
+      lastTap = currentTime;
+    }, { passive: true });
+
+    layer.appendChild(el);
+  });
+}
+
+function removeDecoration(id) {
+  state.decorations = state.decorations.filter(d => d.id !== id);
+  saveState();
+  renderDecorations();
+  showToast('아이템을 방에서 회수했습니다. 🧹');
+}
+
+// ====== DRAG AND DROP LOGIC (MOUSE/TOUCH) ======
+function makeDraggable(el, itemId) {
+  let isDragging = false;
+  let startX, startY;
+  let startLeft, startTop;
+
+  el.addEventListener('mousedown', dragStart);
+  el.addEventListener('touchstart', dragStart, { passive: false });
+
+  function dragStart(e) {
+    e.preventDefault();
+    isDragging = true;
+    
+    // Support mouse vs touch client coordinates
+    const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+
+    startX = clientX;
+    startY = clientY;
+
+    startLeft = parseFloat(el.style.left) || 50;
+    startTop = parseFloat(el.style.top) || 50;
+
+    document.addEventListener('mousemove', dragMove);
+    document.addEventListener('mouseup', dragEnd);
+    document.addEventListener('touchmove', dragMove, { passive: false });
+    document.addEventListener('touchend', dragEnd);
+  }
+
+  function dragMove(e) {
+    if (!isDragging) return;
+    
+    const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+
+    const dx = clientX - startX;
+    const dy = clientY - startY;
+
+    // Use parent bounding rect to scale percentages
+    const parentRect = document.getElementById('stickerLayer').getBoundingClientRect();
+    
+    let newLeftPct = startLeft + (dx / parentRect.width) * 100;
+    let newTopPct = startTop + (dy / parentRect.height) * 100;
+
+    // Boundary constraints (0% to 90%)
+    newLeftPct = Math.max(0, Math.min(90, newLeftPct));
+    newTopPct = Math.max(0, Math.min(90, newTopPct));
+
+    el.style.left = newLeftPct + '%';
+    el.style.top = newTopPct + '%';
+
+    const item = state.decorations.find(d => d.id === itemId);
+    if (item) {
+      item.left = newLeftPct + '%';
+      item.top = newTopPct + '%';
+    }
+  }
+
+  function dragEnd() {
+    if (isDragging) {
+      isDragging = false;
+      saveState();
+      document.removeEventListener('mousemove', dragMove);
+      document.removeEventListener('mouseup', dragEnd);
+      document.removeEventListener('touchmove', dragMove);
+      document.removeEventListener('touchend', dragEnd);
+    }
+  }
+}
+
+// ====== ADMIN LOGIN & DASHBOARD ======
+function openAdminLoginModal() {
+  document.getElementById('adminPasswordInput').value = '';
+  document.getElementById('adminLoginError').style.display = 'none';
+  document.getElementById('adminLoginModal').style.display = 'flex';
+}
+
+function closeAdminLoginModal() {
+  document.getElementById('adminLoginModal').style.display = 'none';
+}
+
+function submitAdminLogin() {
+  const pw = document.getElementById('adminPasswordInput').value;
+  if (pw === 'soon') {
+    closeAdminLoginModal();
+    openAdminDashboardModal();
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+  }
+}
+
+function openAdminDashboardModal() {
+  document.getElementById('adminDashboardModal').style.display = 'flex';
+  renderAdminUsers();
+}
+
+function closeAdminDashboardModal() {
+  document.getElementById('adminDashboardModal').style.display = 'none';
+}
+
+function renderAdminUsers() {
+  const query = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+  const list = document.getElementById('adminUserListContent');
+  list.innerHTML = '';
+
+  const allUsers = [];
+  
+  if (state && state.name) {
+    allUsers.push({
+      name: `${state.name} (나)`,
+      char: state.char,
+      exp: state.exp,
+      isSelf: true
+    });
+  }
+
+  SQUAD_MEMBERS.forEach(m => {
+    allUsers.push({
+      name: m.name,
+      char: m.char,
+      exp: m.exp,
+      isSelf: false
     });
   });
-}
 
-function buyOrEquipDecor(category, item) {
-  if (item.type === 'bg') {
-    state.bg = item.color;
-    showToast(`🧱 방 배경지를 [${item.name}] 컬러로 교체했습니다!`);
-  } else {
-    // 가구 및 소품은 중복 추가 가능하게 누적 배치
-    state.decor.push({ id: item.id, item: item.item, style: item.style });
-    showToast(`🪑 방에 [${item.name}] 가구를 배치했습니다!`);
-  }
-  updateUI();
-}
+  const filtered = allUsers.filter(u => u.name.toLowerCase().includes(query));
 
-// 인테리어 요소 방 카드 레이어에 투영하기
-function applyInterior() {
-  document.getElementById('roomBgLayer').style.backgroundColor = state.bg;
-  const decorLayer = document.getElementById('decorLayer');
-  decorLayer.innerHTML = '';
-  
-  state.decor.forEach((d, idx) => {
-    const el = document.createElement('div');
-    el.className = 'placed-decor';
-    el.style.cssText = d.style;
-    el.textContent = d.item;
-    // 클릭 시 가구 제거 회수 기능 추가
-    el.onclick = (e) => {
-      e.stopPropagation();
-      state.decor.splice(idx, 1);
-      showToast('가구를 창고로 회수했습니다.');
-      updateUI();
-    };
-    decorLayer.appendChild(el);
-  });
-}
-
-// EXP 획득 처리 및 플로팅 수치 이펙트 구현
-function addEXP(amt, msg, btn) {
-  const oldStage = state.stage;
-  state.exp += amt;
-  
-  // 버튼 클릭 지점에 플로팅 텍스트 애니메이션 발사
-  const rect = btn.getBoundingClientRect();
-  const el = document.createElement('div');
-  el.className = 'exp-float';
-  el.textContent = `+${amt} EXP`;
-  el.style.left = (rect.left + rect.width / 2) + 'px';
-  el.style.top = rect.top + 'px';
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1200);
-
-  showToast(msg);
-  updateUI();
-
-  if (state.stage > oldStage) {
-    setTimeout(() => {
-      document.getElementById('evoEmoji').textContent = STAGES[state.stage].emoji;
-      document.getElementById('evoTitle').textContent = `🎉 ${STAGES[state.stage].name} 진화!`;
-      document.getElementById('evoDesc').textContent = STAGES[state.stage].desc;
-      openModal('evoModal');
-      triggerConfetti();
-    }, 400);
-  }
-}
-
-// 2번 요구사항: 동적 기도 찌르기 리스트 생성 (순원들 중 격려가 필요한 사람 조회)
-function openPrayerModal() {
-  const pList = document.getElementById('prayerList');
-  pList.innerHTML = '';
-  
-  squadData.forEach((member, i) => {
-    const box = document.createElement('div');
-    box.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:12px; background:#f8fafc; font-size:13px;';
+  filtered.forEach(u => {
+    const stage = getStageForExp(u.exp);
+    const row = document.createElement('div');
+    row.style.cssText = `display:grid; grid-template-columns:2fr 2fr 1fr; padding:10px 14px; border-bottom:1px solid #f1f5f9; font-size:12px; align-items:center; background:${u.isSelf?'#f5f3ff':'transparent'}; font-weight:${u.isSelf?'800':'400'}; text-align:left;`;
     
-    let mStage = STAGES[0].name;
-    for (let s = STAGES.length - 1; s >= 0; s--) {
-      if (member.exp >= STAGES[s].min) { mStage = STAGES[s].name; break; }
-    }
-
-    box.innerHTML = `
-      <div>
-        <strong>${member.name}</strong> <span style="font-size:11px; color:#64748b;">(${mStage})</span>
-        <div style="font-size:11px; color:#a78bfa; font-weight:bold;">${member.exp} EXP</div>
-      </div>
-      <button style="background:#7c3aed; color:white; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; font-size:11px; font-weight:bold;" onclick="pokeMember('${member.name}', ${i})">콕 찌르기 👉</button>
+    const charEmoji = u.char === 'ko' ? '🦊' : u.char === 'muni' ? '🐣' : '🐻';
+    row.innerHTML = `
+      <span>${charEmoji} ${u.name}</span>
+      <span style="font-size:11px; color:#64748b;">${stage.name}</span>
+      <span style="text-align:right; font-family:'Nunito',sans-serif; font-weight:700;">${u.exp} EXP</span>
     `;
-    pList.appendChild(box);
-  });
-  openModal('prayerModal');
-}
-
-function pokeMember(name, idx) {
-  closeModal('prayerModal');
-  showToast(`🙏 [${name}] 순원에게 응원 기도를 찔렀습니다! 당신도 +5 EXP!`);
-  state.exp += 5;
-  updateUI();
-}
-
-// 2번 요구사항: 핵심 기능 - 순장 관리자 로그인 및 전체 조회 시스템
-function openAdminModal() {
-  document.getElementById('adminAuthZone').style.display = 'block';
-  document.getElementById('adminDashboardZone').style.display = 'none';
-  document.getElementById('adminPasswordInput').value = '';
-  openModal('adminModal');
-}
-
-function tryAdminLogin() {
-  const pw = document.getElementById('adminPasswordInput').value;
-  // 패스워드 비밀번호 매칭 'soon'
-  if (pw === 'soon') {
-    document.getElementById('adminAuthZone').style.display = 'none';
-    document.getElementById('adminDashboardZone').style.display = 'block';
-    renderAdminDashboard();
-  } else {
-    alert('비밀번호가 다릅니다! 관리자 권한이 없습니다. 🔒');
-  }
-}
-
-function renderAdminDashboard() {
-  const container = document.getElementById('adminUserList');
-  container.innerHTML = '';
-  
-  // 실시간으로 본인 데이터도 관리자 리스트에 실시간 통합 병합하여 보여줌
-  let fullList = [{ name: `${state.name} (나)`, char: state.char, exp: state.exp }, ...squadData];
-  
-  fullList.forEach(user => {
-    let uStage = STAGES[0];
-    for (let s = STAGES.length - 1; s >= 0; s--) {
-      if (user.exp >= STAGES[s].min) { uStage = STAGES[s]; break; }
-    }
-    
-    const maxVal = uStage.max === 9999 ? 500 : uStage.max;
-    const currentProgressPct = Math.min(100, Math.floor((user.exp / maxVal) * 100));
-    const charIcon = user.char === 'ko' ? '🦊' : user.char === 'muni' ? '🐣' : '🐻';
-
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td style="font-weight:bold; color:#1e293b;">${user.name}</td>
-      <td style="font-size:16px; text-align:center;">${charIcon}</td>
-      <td>
-        <div style="display:flex; justify-content:space-between; font-size:11px;">
-          <span><b>${user.exp}</b> EXP</span>
-          <span style="color:#64748b;">${uStage.name}</span>
-        </div>
-        <div class="admin-progress-container">
-          <div class="admin-progress-fill" style="width:${currentProgressPct}%"></div>
-        </div>
-      </td>
-    `;
-    container.appendChild(tr);
+    list.appendChild(row);
   });
 }
 
-// 성경 방탈출 미니퀴즈 게임 컨트롤러
-function startEscapeGame() {
-  escapeState.current = 0;
-  escapeState.timeLeft = 60;
-  document.getElementById('escapeFeedback').textContent = '';
-  openModal('escapeModal');
-  nextEscapeQuestion();
-  
-  clearInterval(escapeState.timer);
-  escapeState.timer = setInterval(() => {
-    escapeState.timeLeft--;
-    document.getElementById('escapeTimer').textContent = escapeState.timeLeft + '초';
-    if(escapeState.timeLeft <= 0) {
-      clearInterval(escapeState.timer);
-      closeModal('escapeModal');
-      showToast('⏰ 시간 초과로 방 탈출에 실패했습니다! 다시 시도하세요.');
-    }
-  }, 1000);
-}
-
-function nextEscapeQuestion() {
-  if (escapeState.current >= ESCAPE_QUESTIONS.length) {
-    clearInterval(escapeState.timer);
-    closeModal('escapeModal');
-    // 성공 시 경험치 전송
-    state.exp += 25;
-    updateUI();
-    triggerConfetti();
-    showToast('🏆 축하합니다! 모든 문제를 풀고 성경 방탈출 성공! +25 EXP');
+function adjustAdminExp(amount) {
+  if (!state.name) {
+    showToast('로그인한 메이트가 없습니다. 캐릭터를 먼저 선택해 주세요!');
     return;
   }
   
-  const q = ESCAPE_QUESTIONS[escapeState.current];
-  document.getElementById('escapeQuestion').textContent = `Q${escapeState.current+1}. ${q.q}`;
-  const optsBox = document.getElementById('escapeOptions');
-  optsBox.innerHTML = '';
+  state.exp = Math.max(0, state.exp + amount);
   
-  q.opts.forEach((opt, idx) => {
-    const b = document.createElement('button');
-    b.className = 'modal-close';
-    b.style.cssText = 'margin:3px 0; text-align:left; background:#f8fafc; font-size:12px; font-weight:500;';
-    b.textContent = `${idx + 1}. ${opt}`;
-    b.onclick = () => verifyAnswer(idx, q.ans, q.info);
-    optsBox.appendChild(b);
-  });
-}
-
-function verifyAnswer(chosen, correct, info) {
-  const fb = document.getElementById('escapeFeedback');
-  if (chosen === correct) {
-    fb.style.color = '#16a34a';
-    fb.textContent = `⭕ 정답입니다! (${info})`;
-    setTimeout(() => {
-      escapeState.current++;
-      fb.textContent = '';
-      nextEscapeQuestion();
-    }, 1200);
-  } else {
-    fb.style.color = '#ef4444';
-    fb.textContent = '❌ 오답입니다! 신중히 다시 골라보세요.';
+  for (let i = STAGES.length - 1; i >= 0; i--) {
+    if (state.exp >= STAGES[i].min) {
+      state.stage = i;
+      break;
+    }
   }
+  
+  saveState();
+  updateUI();
+  renderAdminUsers();
+  showToast(`경험치가 ${amount > 0 ? '+' : ''}${amount} 만큼 조작되었습니다! 🛠️`);
 }
 
-// 모달 기본 인터랙션 래퍼
-function openModal(id) { document.getElementById(id).classList.add('show'); }
-function closeModal(id) {
-  document.getElementById(id).classList.remove('show');
-  if(id === 'escapeModal') clearInterval(escapeState.timer);
+// ====== EVO MODAL ======
+function showEvoModal(stage){
+  document.getElementById('evoEmoji').textContent=stage.emoji;
+  document.getElementById('evoTitle').textContent='🎉 '+stage.name+'으로 진화!';
+  document.getElementById('evoDesc').textContent=stage.desc;
+  document.getElementById('evoModal').classList.add('show');
+}
+function closeEvoModal(){ document.getElementById('evoModal').classList.remove('show'); }
+
+// ====== TOAST ======
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),3000);
 }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(t.timer);
-  t.timer = setTimeout(() => t.classList.remove('show'), 2500);
+// ====== RESET ======
+function resetGame(){
+  if(!confirm('정말 처음부터 시작할까요? 모든 데이터가 사라져요 😢')) return;
+  localStorage.removeItem('spiritualMateCCC');
+  state={char:null,name:'',exp:0,stage:0,stickers:[],decorations:[],wallpaper:'default'}; showScreen1();
 }
 
-// 최고 진화 성공 시 축하 스프링클러 이펙트
-let cParticles = [];
-function triggerConfetti() {
-  const canvas = document.getElementById('confettiCanvas');
-  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const ctx = canvas.getContext('2d');
-  cParticles = [];
-  for(let i=0; i<80; i++) {
-    cParticles.push({
-      x: Math.random()*canvas.width, y: -20,
-      w: Math.random()*6+4, h: Math.random()*6+4,
-      color: ['#38bdf8','#fbcfe8','#bbf7d0','#facc15','#a78bfa'][Math.floor(Math.random()*5)],
-      vy: Math.random()*4+2, vx: Math.random()*2-1
-    });
-  }
-  requestAnimationFrame(function loop() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    cParticles.forEach(p => {
-      p.y += p.vy; p.x += p.vx;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, p.w, p.h);
-    });
-    cParticles = cParticles.filter(p => p.y < canvas.height);
-    if(cParticles.length > 0) requestAnimationFrame(loop);
+// ====== CONFETTI ======
+let confettiP=[],confettiRun=false;
+function launchConfetti(){
+  const canvas=document.getElementById('confettiCanvas');
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  const ctx=canvas.getContext('2d');
+  const colors=['#7dd3fc','#f9a8d4','#86efac','#fbbf24','#a78bfa','#fb923c'];
+  confettiP=[];
+  for(let i=0;i<120;i++) confettiP.push({x:Math.random()*canvas.width,y:-10-Math.random()*100,w:6+Math.random()*8,h:3+Math.random()*5,color:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-0.5)*4,vy:3+Math.random()*4,rot:Math.random()*Math.PI*2,rotV:(Math.random()-0.5)*0.15,opacity:1});
+  if(!confettiRun){confettiRun=true;animConf(ctx,canvas);}
+}
+function animConf(ctx,canvas){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettiP.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.rot+=p.rotV;
+    if(p.y>canvas.height) p.opacity-=0.05;
+    ctx.save(); ctx.globalAlpha=Math.max(0,p.opacity); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.fillStyle=p.color; ctx.beginPath(); ctx.ellipse(0,0,p.w,p.h,0,0,Math.PI*2); ctx.fill(); ctx.restore();
   });
+  confettiP=confettiP.filter(p=>p.opacity>0);
+  if(confettiP.length>0) requestAnimationFrame(()=>animConf(ctx,canvas));
+  else { confettiRun=false; ctx.clearRect(0,0,canvas.width,canvas.height); }
+}
+
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    const radii=Array.isArray(r)?r:[r,r,r,r];
+    const[tl,tr,br,bl]=radii.length===1?[radii[0],radii[0],radii[0],radii[0]]:radii.length===2?[radii[0],radii[1],radii[0],radii[1]]:radii.length===3?[radii[0],radii[1],radii[2],radii[1]]:radii;
+    this.moveTo(x+tl,y); this.lineTo(x+w-tr,y); this.quadraticCurveTo(x+w,y,x+w,y+tr);
+    this.lineTo(x+w,y+h-br); this.quadraticCurveTo(x+w,y+h,x+w-br,y+h);
+    this.lineTo(x+bl,y+h); this.quadraticCurveTo(x,y+h,x,y+h-bl);
+    this.lineTo(x,y+tl); this.quadraticCurveTo(x,y,x+tl,y); this.closePath(); return this;
+  };
 }
 </script>
 </body>
